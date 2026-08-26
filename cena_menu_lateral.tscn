@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://bvkvfplgavr83"]
-
-[ext_resource type="Texture2D" uid="uid://d1dtfkxsdecen" path="res://Sprites/torre_teste.png" id="1_1cljb"]
-
-[node name="Cena Menu Lateral" type="Node2D" unique_id=246806353]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=639384870]
-texture = ExtResource("1_1cljb")

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cihr0o71m0m7k" path="res://dadosTorre.gd" id="1_3xc3a"]
 [ext_resource type="Texture2D" uid="uid://d1dtfkxsdecen" path="res://Sprites/torre_teste.png" id="1_k2emu"]
-[ext_resource type="PackedScene" uid="uid://bvkvfplgavr83" path="res://cena_menu_lateral.tscn" id="2_8sypj"]
+[ext_resource type="PackedScene" uid="uid://bvkvfplgavr83" path="res://torre_teste.tscn" id="2_8sypj"]
 
 [resource]
 script = ExtResource("1_3xc3a")

@@ -50,7 +50,7 @@ func iniciarGrid() ->void:
 		portasSaida.append(celula)
 		estadoGrid[celula] = "porta"
 		
-		portasEntrada.sort()
+	portasEntrada.sort()
 	portasSaida.sort()
 
 	if portasEntrada.is_empty() or portasSaida.is_empty():
@@ -60,7 +60,7 @@ func iniciarGrid() ->void:
 	portaEntradaCentro = portasEntrada[portasEntrada.size() / 2]
 	portaSaidaCentro = portasSaida[portasSaida.size() / 2]
 
-	print("portas -> entrada: ", portasEntrada.size(), " | saida: ", portasSaida.size())	
+
 
 #Conversões - servem para traduzir a posição local do mapa para o sistema de celulas implementado
 
@@ -94,16 +94,11 @@ func calcularCaminho() -> Array[Vector2i]:
 	fila.append(portaEntradaCentro)
 	veioDe[portaEntradaCentro] = portaEntradaCentro
 	
-	for porta in portasEntrada:
-		if not ehCaminhavel(porta):
-			continue
-		fila.append(porta)
-		veioDe[porta] = porta
 	
 	while not fila.is_empty():
 		var atual: Vector2i = fila.pop_front()
 		
-		if atual in portasSaida:
+		if atual == portaSaidaCentro:
 			return reconstruirCaminho(atual, veioDe)
 		
 		for direcao in DIRECOES:
@@ -139,7 +134,7 @@ func _ready() -> void:
 	setPrevia()
 	setRota()
 	GerenteSelecaoTorre.torreSelect.connect(torreEstaSelecionada)
-	GerenteSelecaoTorre.torreSelect.connect(torreNaoEstaSelecionada)
+	GerenteSelecaoTorre.torreNaoSelect.connect(torreNaoEstaSelecionada) 
 	GerenteSelecaoTorre.modo_remocao_alterado.connect(_on_modo_remocao_alterado)
 	
 	if mapa != null:
@@ -181,46 +176,35 @@ func torreNaoEstaSelecionada() -> void:
 #Preview, roda a cada frame
 
 func atualizarPreview(pos_mouse: Vector2) -> void:
+	var celula := globalPcelula(pos_mouse)
+
 	if GerenteSelecaoTorre.modoRemocao:
-		print("dentro do modo remoção, mouse em: ", pos_mouse)
 		previaT.visible = false
-		var celula := globalPcelula(pos_mouse)
-		if not estadoGrid.has(celula):
-			iconeRemocao.visible = false
-			return
-		iconeRemocao.visible = true
-		print("iconeRemocao visible=", iconeRemocao.visible, " texture=", iconeRemocao.texture, " pos=", iconeRemocao.global_position)
-		iconeRemocao.global_position = celulaPglobal(celula)
+		iconeRemocao.visible = estadoGrid.has(celula)
+		if iconeRemocao.visible:
+			iconeRemocao.global_position = celulaPglobal(celula)
 		return
 
 	iconeRemocao.visible = false
-	if GerenteSelecaoTorre.torreSelecionada == null:
+
+	if GerenteSelecaoTorre.torreSelecionada == null or not estadoGrid.has(celula):
 		previaT.visible = false
 		return
-	
-	
-	if GerenteSelecaoTorre.torreSelecionada == null:
-		previaT.visible = false
-		return
-	
-	var celula := globalPcelula(pos_mouse)
+
 	hoverCelula = celula
-	
-	
-	if not estadoGrid.has(celula):
-		previaT.visible = false
-		return 
-	
-	previaT.visible =  true
+	previaT.visible = true
 	previaT.global_position = celulaPglobal(celula)
 	previaT.modulate = espacoL if estaLivre(celula) else espacoO
-
 #Colocação
 
 func tentaColocar(posMundo: Vector2, dados_Torre: dadosTorre = null) -> bool:
 	var dado: dadosTorre = dados_Torre if dados_Torre != null else GerenteSelecaoTorre.torreSelecionada
 	if dado == null:
 		return false
+	
+	if dado.scene == null:                                                
+		push_error("dadosTorre sem cena: %s" % dado.resource_path)           
+		return false                 
 	
 	var celula := globalPcelula(posMundo)
 	if not estaLivre(celula):
@@ -252,22 +236,12 @@ func tentaRemover(posMundo: Vector2) -> bool:
 	atualizarRota()
 	return true
 
-func removerTorre(celula: Vector2i) -> void:
-	if estadoGrid.has(celula):
-		estadoGrid[celula] = "livre"
-
 #inputs
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	atualizarPreview(get_global_mouse_position())
 
-#func _unhandled_input(event: InputEvent) -> void:
-	#if event is InputEventMouseButton and event.is_pressed():
-		#if event.button_index == MOUSE_BUTTON_LEFT:
-			#tentaColocar(get_global_mouse_position())
-		#elif event.button_index == MOUSE_BUTTON_MASK_RIGHT:
-			#GerenteSelecaoTorre.clear()
-			#
+
 func _input(event: InputEvent) -> void:	
 	if event is InputEventMouseButton and not event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:

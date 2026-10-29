@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c24h27vdxpjs1"]
+
+[ext_resource type="Script" uid="uid://s586sqd7qkdq" path="res://Automatos/EstadoVisual.gd" id="1_tc4q6"]
+[ext_resource type="Texture2D" uid="uid://blpxyluleacrl" path="res://Sprites/AssetsTelaAutomatos/Estado.png" id="2_upemi"]
+[ext_resource type="Texture2D" uid="uid://cf7cywehfk613" path="res://Sprites/AssetsTelaAutomatos/EstadoFinal.png" id="3_rgaup"]
+
+[node name="EstadoVisual" type="Control" unique_id=1250266256]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 77.0
+offset_top = 60.0
+offset_right = 101.0
+offset_bottom = 84.0
+script = ExtResource("1_tc4q6")
+texturaNormal = ExtResource("2_upemi")
+texturaFinal = ExtResource("3_rgaup")
+
+[node name="Textura" type="TextureRect" parent="." unique_id=1275672503]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Nome" type="Label" parent="." unique_id=384633656]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1

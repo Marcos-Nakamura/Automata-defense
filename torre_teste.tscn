@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bvkvfplgavr83"]
 
 [ext_resource type="Texture2D" uid="uid://d1dtfkxsdecen" path="res://Sprites/torre_teste.png" id="1_fv00u"]
+[ext_resource type="Script" uid="uid://ccurifnc5dl67" path="res://Torre.gd" id="1_p2krp"]
 
 [node name="Torre" type="Node2D" unique_id=246806353]
+script = ExtResource("1_p2krp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=639384870]
 texture = ExtResource("1_fv00u")

@@ -6,3 +6,5 @@ class_name dadosTorre
 @export var icone: Texture2D
 @export var scene: PackedScene
 @export var cost: int = 0
+@export var capacidadeChips: int = 3
+@export var ilustracao: Texture2D

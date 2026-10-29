@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cuh44rg0glfkw"]
+
+[ext_resource type="Texture2D" uid="uid://cgi5qaomw403u" path="res://Sprites/Assets Chips/Chip de Linguagem.png" id="1_8px0x"]
+[ext_resource type="Texture2D" uid="uid://bn1hedtca1qon" path="res://Sprites/Assets Chips/Chip de Linguagem Selected.png" id="2_mt73w"]
+
+[sub_resource type="GDScript" id="GDScript_qa1kl"]
+script/source = "extends TextureButton
+
+class_name BotaoChip
+
+const LETRAS_VISIVEIS:= 3
+
+var chip: AutomatoAFD
+
+@onready var _rotulo: Label = $Rotulo
+
+func configurar(c: AutomatoAFD) -> void:
+	chip = c
+	_rotulo.text = c.nome.left(LETRAS_VISIVEIS)
+	tooltip_text = c.nome
+"
+
+[node name="BotaoChip" type="TextureButton" unique_id=1320281717]
+offset_right = 14.0
+offset_bottom = 16.0
+texture_normal = ExtResource("1_8px0x")
+texture_pressed = ExtResource("2_mt73w")
+texture_hover = ExtResource("1_8px0x")
+texture_disabled = ExtResource("1_8px0x")
+texture_focused = ExtResource("1_8px0x")
+script = SubResource("GDScript_qa1kl")
+
+[node name="Rotulo" type="Label" parent="." unique_id=8386946]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+clip_text = true

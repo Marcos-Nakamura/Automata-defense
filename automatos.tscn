@@ -1,0 +1,301 @@
+[gd_scene format=4 uid="uid://gxe48htjsvwj"]
+
+[ext_resource type="Script" uid="uid://b4747etea2s4y" path="res://EditorAutomato.gd" id="1_172f6"]
+[ext_resource type="Texture2D" uid="uid://dj16y1q61bsoj" path="res://Sprites/AssetsTelaAutomatos/Area de montagem.png" id="1_lu0jm"]
+[ext_resource type="Texture2D" uid="uid://boe741mf81dry" path="res://Sprites/AssetsTelaAutomatos/TaskBar.png" id="2_7ag12"]
+[ext_resource type="PackedScene" uid="uid://c24h27vdxpjs1" path="res://Automatos/EstadoVisual.tscn" id="2_ctw4v"]
+[ext_resource type="PackedScene" uid="uid://cxw7xnvbcmehn" path="res://botao_simbolo.tscn" id="3_bl2rd"]
+[ext_resource type="Texture2D" uid="uid://b1aimdsbvdjhy" path="res://Sprites/AssetsTelaAutomatos/iconeAddEstado.png" id="4_y86hl"]
+[ext_resource type="Script" uid="uid://cox7v12djrn34" path="res://AreaMontagem.gd" id="5_675xm"]
+[ext_resource type="Texture2D" uid="uid://dbv6oxvy3wkju" path="res://Sprites/AssetsTelaAutomatos/IconeTesteEstado.png" id="5_ctw4v"]
+[ext_resource type="ButtonGroup" uid="uid://qxcrvwwhbx8r" path="res://TaskbarAuto.tres" id="6_2geky"]
+[ext_resource type="Texture2D" uid="uid://d07euyjt2c1mg" path="res://Sprites/AssetsTelaAutomatos/SetaEstadoInicial.png" id="6_et62k"]
+[ext_resource type="Texture2D" uid="uid://ceqgqg85nalt7" path="res://Sprites/AssetsTelaAutomatos/IconeLigaEstado.png" id="7_060vi"]
+[ext_resource type="Texture2D" uid="uid://cc4mnibusitst" path="res://Sprites/AssetsTelaAutomatos/IconeTesteLigaEstado.png" id="8_675xm"]
+[ext_resource type="Texture2D" uid="uid://xvqfsusgdoj5" path="res://Sprites/AssetsTelaAutomatos/Checkbox0.png" id="11_oawm5"]
+[ext_resource type="Texture2D" uid="uid://ox5q87tg0len" path="res://Sprites/AssetsTelaAutomatos/Checkbox1.png" id="12_xms2c"]
+[ext_resource type="Texture2D" uid="uid://8byk3o0xswkj" path="res://Sprites/AssetsTelaAutomatos/iconeRemoveEstado.png" id="13_qjmes"]
+[ext_resource type="Texture2D" uid="uid://dgvsgb7k3xyj3" path="res://Sprites/AssetsTelaAutomatos/BotaoInicial.png" id="13_xms2c"]
+[ext_resource type="Texture2D" uid="uid://d3pmoldrnelyk" path="res://Sprites/AssetsTelaAutomatos/IconeTesteRemovEstado.png" id="14_w2n1w"]
+[ext_resource type="Texture2D" uid="uid://lnu1262hubjk" path="res://Sprites/Assets Chips/Botão Salvar.png" id="15_w2n1w"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ag12"]
+texture = ExtResource("1_lu0jm")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+
+[sub_resource type="TileSet" id="TileSet_060vi"]
+tile_size = Vector2i(18, 18)
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Montagem"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_7ag12")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_172f6"]
+texture = ExtResource("2_7ag12")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(18, 18)
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = " Taskbar"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_172f6")
+
+[node name="Automatos" type="CanvasLayer" unique_id=1742982351]
+script = ExtResource("1_172f6")
+cenaEstadoVisual = ExtResource("2_ctw4v")
+cenaBotaoSimbolo = ExtResource("3_bl2rd")
+
+[node name="FundoFora" type="ColorRect" parent="." unique_id=1626338667]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="MolduraMontagem" type="Control" parent="." unique_id=696108557]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 48.0
+offset_top = 71.0
+offset_right = 336.0
+offset_bottom = 269.0
+
+[node name="MolduraBarra" type="Control" parent="." unique_id=1401903266]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 84.0
+offset_top = 43.0
+offset_right = 300.0
+offset_bottom = 97.0
+
+[node name="Area de montagem" type="TileMapLayer" parent="." unique_id=240781543]
+position = Vector2(84, 17)
+tile_map_data = PackedByteArray("AAABAAQAAAABAAEAAAACAAQAAAABAAEAAAACAAUAAAABAAEAAAABAAUAAAABAAEAAAAAAAUAAAABAAEAAAAAAAQAAAABAAEAAAAAAAMAAAABAAAAAAABAAMAAAABAAAAAAACAAMAAAABAAAAAAADAAQAAAABAAEAAAADAAUAAAABAAEAAAADAAMAAAABAAAAAAAEAAQAAAABAAEAAAAEAAUAAAABAAEAAAAEAAMAAAABAAAAAAAFAAQAAAABAAEAAAAFAAUAAAABAAEAAAAFAAMAAAABAAAAAAAGAAQAAAABAAEAAAAGAAUAAAABAAEAAAAGAAMAAAABAAAAAAAHAAQAAAABAAEAAAAHAAUAAAABAAEAAAAHAAMAAAABAAAAAAAIAAQAAAABAAEAAAAIAAUAAAABAAEAAAAIAAMAAAABAAAAAAAJAAQAAAABAAEAAAAJAAUAAAABAAEAAAAJAAMAAAABAAAAAAAKAAQAAAABAAEAAAAKAAUAAAABAAEAAAAKAAMAAAABAAAAAAALAAQAAAABAAEAAAALAAUAAAABAAEAAAALAAMAAAABAAAAAAALAAYAAAABAAEAAAAKAAYAAAABAAEAAAAJAAYAAAABAAEAAAALAAcAAAABAAEAAAAKAAcAAAABAAEAAAAJAAcAAAABAAEAAAALAAgAAAABAAEAAAAKAAgAAAABAAEAAAAJAAgAAAABAAEAAAALAAkAAAABAAEAAAAKAAkAAAABAAEAAAAJAAkAAAABAAEAAAALAAoAAAABAAEAAAAKAAoAAAABAAEAAAAJAAoAAAABAAEAAAALAAsAAAABAAEAAAAKAAsAAAABAAEAAAAJAAsAAAABAAEAAAAIAAsAAAABAAEAAAAIAAoAAAABAAEAAAAIAAkAAAABAAEAAAAHAAsAAAABAAEAAAAHAAoAAAABAAEAAAAHAAkAAAABAAEAAAAGAAsAAAABAAEAAAAGAAoAAAABAAEAAAAGAAkAAAABAAEAAAAFAAsAAAABAAEAAAAFAAoAAAABAAEAAAAFAAkAAAABAAEAAAAEAAsAAAABAAEAAAAEAAoAAAABAAEAAAAEAAkAAAABAAEAAAADAAsAAAABAAEAAAADAAoAAAABAAEAAAADAAkAAAABAAEAAAACAAsAAAABAAEAAAACAAoAAAABAAEAAAACAAkAAAABAAEAAAABAAsAAAABAAEAAAABAAoAAAABAAEAAAABAAkAAAABAAEAAAAAAAsAAAABAAEAAAAAAAoAAAABAAEAAAAAAAkAAAABAAEAAAAAAAgAAAABAAEAAAABAAgAAAABAAEAAAACAAgAAAABAAEAAAAAAAcAAAABAAEAAAABAAcAAAABAAEAAAACAAcAAAABAAEAAAAAAAYAAAABAAEAAAABAAYAAAABAAEAAAACAAYAAAABAAEAAAADAAYAAAABAAEAAAADAAcAAAABAAEAAAAEAAYAAAABAAEAAAAEAAcAAAABAAEAAAAEAAgAAAABAAEAAAADAAgAAAABAAEAAAAFAAYAAAABAAEAAAAFAAcAAAABAAEAAAAFAAgAAAABAAEAAAAGAAYAAAABAAEAAAAGAAcAAAABAAEAAAAHAAcAAAABAAEAAAAHAAgAAAABAAEAAAAGAAgAAAABAAEAAAAHAAYAAAABAAEAAAAIAAYAAAABAAEAAAAIAAcAAAABAAEAAAAIAAgAAAABAAEAAAD//wUAAAABAAEAAAD//wQAAAABAAEAAAD//wMAAAABAAAAAAD//wYAAAABAAEAAAD//wcAAAABAAEAAAAMAAQAAAABAAEAAAAMAAUAAAABAAEAAAAMAAMAAAABAAAAAAAMAAYAAAABAAEAAAAMAAcAAAABAAEAAAAMAAgAAAABAAEAAAAMAAkAAAABAAEAAAAMAAoAAAABAAEAAAAMAAsAAAABAAEAAAAMAAwAAAABAAEAAAALAAwAAAABAAEAAAAKAAwAAAABAAEAAAAJAAwAAAABAAEAAAAIAAwAAAABAAEAAAAHAAwAAAABAAEAAAAGAAwAAAABAAEAAAAFAAwAAAABAAEAAAAEAAwAAAABAAEAAAADAAwAAAABAAEAAAACAAwAAAABAAEAAAABAAwAAAABAAEAAAAAAA0AAAABAAIAAAABAA0AAAABAAIAAAACAA0AAAABAAIAAAADAA0AAAABAAIAAAAEAA0AAAABAAIAAAAFAA0AAAABAAIAAAAGAA0AAAABAAIAAAAHAA0AAAABAAIAAAAIAA0AAAABAAIAAAAJAA0AAAABAAIAAAAKAA0AAAABAAIAAAALAA0AAAABAAIAAAAMAA0AAAABAAIAAAANAAQAAAACAAEAAAANAAUAAAACAAEAAAANAAMAAAACAAAAAAANAAYAAAACAAEAAAANAAcAAAACAAEAAAANAAgAAAACAAEAAAANAAkAAAACAAEAAAANAAoAAAACAAEAAAANAAsAAAACAAEAAAANAAwAAAACAAEAAAANAA0AAAACAAIAAAD//wkAAAABAAEAAAD//woAAAABAAEAAAAAAAwAAAABAAEAAAD//w0AAAABAAIAAAD//wwAAAABAAEAAAD//wsAAAABAAEAAAD+/wwAAAAAAAEAAAD+/wsAAAAAAAEAAAD+/woAAAAAAAEAAAD+/w0AAAAAAAIAAAD+/wkAAAAAAAEAAAD//wgAAAABAAEAAAD+/wgAAAAAAAEAAAD+/wcAAAAAAAEAAAD+/wYAAAAAAAEAAAD+/wUAAAAAAAEAAAD+/wQAAAAAAAEAAAD+/wMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_060vi")
+rendering_quadrant_size = 18
+
+[node name="TaskBar" type="TileMapLayer" parent="." unique_id=114242968]
+position = Vector2(66, 7)
+tile_map_data = PackedByteArray("AAALAAMAAAABAAEAAAAMAAMAAAACAAEAAAAMAAQAAAACAAIAAAALAAQAAAABAAIAAAAKAAQAAAABAAIAAAAKAAMAAAABAAEAAAAKAAIAAAABAAAAAAALAAIAAAABAAAAAAAMAAIAAAACAAAAAAAJAAQAAAABAAIAAAAJAAMAAAABAAEAAAAJAAIAAAABAAAAAAAIAAQAAAABAAIAAAAIAAMAAAABAAEAAAAIAAIAAAABAAAAAAAHAAQAAAABAAIAAAAHAAMAAAABAAEAAAAHAAIAAAABAAAAAAAGAAQAAAABAAIAAAAGAAMAAAABAAEAAAAGAAIAAAABAAAAAAAFAAQAAAABAAIAAAAFAAMAAAABAAEAAAAFAAIAAAABAAAAAAAEAAQAAAABAAIAAAAEAAMAAAABAAEAAAAEAAIAAAABAAAAAAADAAQAAAABAAIAAAADAAMAAAABAAEAAAADAAIAAAABAAAAAAACAAQAAAABAAIAAAACAAMAAAABAAEAAAACAAIAAAABAAAAAAABAAQAAAAAAAIAAAABAAMAAAAAAAEAAAABAAIAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Interface" type="Control" parent="." unique_id=68875489]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 416.0
+offset_bottom = 290.0
+mouse_filter = 2
+
+[node name="AreaMontagem" type="Control" parent="Interface" unique_id=290898726]
+anchors_preset = 0
+offset_left = 66.0
+offset_top = 89.0
+offset_right = 318.0
+offset_bottom = 251.0
+script = ExtResource("5_675xm")
+texturaInicial = ExtResource("6_et62k")
+
+[node name="TaskBar" type="HBoxContainer" parent="Interface" unique_id=301049032]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 61.0
+offset_right = 282.0
+offset_bottom = 79.0
+theme_override_constants/separation = 0
+
+[node name="addButton" type="TextureButton" parent="Interface/TaskBar" unique_id=593359263]
+layout_mode = 2
+offset_transform_enabled = true
+toggle_mode = true
+button_group = ExtResource("6_2geky")
+texture_normal = ExtResource("4_y86hl")
+texture_pressed = ExtResource("5_ctw4v")
+texture_hover = ExtResource("4_y86hl")
+texture_disabled = ExtResource("4_y86hl")
+texture_focused = ExtResource("4_y86hl")
+stretch_mode = 3
+
+[node name="ligaButton" type="TextureButton" parent="Interface/TaskBar" unique_id=647154126]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("6_2geky")
+texture_normal = ExtResource("7_060vi")
+texture_pressed = ExtResource("8_675xm")
+texture_hover = ExtResource("7_060vi")
+texture_disabled = ExtResource("7_060vi")
+
+[node name="removButton" type="TextureButton" parent="Interface/TaskBar" unique_id=2087583709]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("6_2geky")
+texture_normal = ExtResource("13_qjmes")
+texture_pressed = ExtResource("14_w2n1w")
+texture_hover = ExtResource("13_qjmes")
+texture_disabled = ExtResource("13_qjmes")
+texture_focused = ExtResource("13_qjmes")
+
+[node name="salvaButton" type="TextureButton" parent="Interface/TaskBar" unique_id=1570782809]
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(1, 1)
+texture_normal = ExtResource("15_w2n1w")
+texture_pressed = ExtResource("15_w2n1w")
+texture_hover = ExtResource("15_w2n1w")
+texture_disabled = ExtResource("15_w2n1w")
+
+[node name="PainelEstado" type="VBoxContainer" parent="Interface" unique_id=922228229]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 215.0
+offset_right = 82.0
+offset_bottom = 251.0
+tooltip_text = "Estado Final
+"
+alignment = 1
+
+[node name="Caixa Final" type="TextureButton" parent="Interface/PainelEstado" unique_id=1045465984]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+texture_normal = ExtResource("11_oawm5")
+texture_pressed = ExtResource("12_xms2c")
+texture_hover = ExtResource("11_oawm5")
+texture_disabled = ExtResource("11_oawm5")
+texture_focused = ExtResource("11_oawm5")
+
+[node name="BotaoInicial" type="TextureButton" parent="Interface/PainelEstado" unique_id=2137428098]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("13_xms2c")
+texture_pressed = ExtResource("13_xms2c")
+texture_hover = ExtResource("13_xms2c")
+texture_disabled = ExtResource("13_xms2c")
+texture_focused = ExtResource("13_xms2c")
+
+[node name="PainelAlfabeto" type="HBoxContainer" parent="Interface" unique_id=902203241]
+layout_mode = 0
+offset_left = 277.0
+offset_top = 90.0
+offset_right = 317.0
+offset_bottom = 130.0
+
+[node name="PainelLigação" type="HBoxContainer" parent="Interface" unique_id=731701831]
+visible = false
+layout_mode = 0
+offset_left = 276.0
+offset_top = 211.0
+offset_right = 316.0
+offset_bottom = 251.0
+
+[node name="PainelNome" type="HBoxContainer" parent="Interface" unique_id=507643195]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(100, 100)
+
+[node name="CampoNome" type="LineEdit" parent="Interface/PainelNome" unique_id=666137442]
+custom_minimum_size = Vector2(80, 14)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+
+[node name="Aviso" type="Label" parent="Interface" unique_id=356343303]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(70, 254)
+theme_override_colors/font_color = Color(0.8980392, 0, 0, 1)
+theme_override_font_sizes/font_size = 8

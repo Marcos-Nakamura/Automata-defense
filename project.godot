@@ -18,13 +18,15 @@ config/icon="res://icon.svg"
 [autoload]
 
 GerenteSelecaoTorre="*uid://daak8hsrvmbm6"
+InventarioChips="*uid://cf3x2ddrxf6e2"
+Arrasto="*uid://dpghlrmmbsj8u"
 
 [display]
 
 window/size/viewport_width=416
 window/size/viewport_height=290
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep_height"
 
 [physics]
 

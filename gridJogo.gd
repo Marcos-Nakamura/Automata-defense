@@ -1,6 +1,8 @@
 extends Node2D
 class_name gridJogo 
 
+
+
 const DIRECOES: Array[Vector2i] = [
 	Vector2i(1, 0),    # direita
 	Vector2i(-1, 0),   # esquerda
@@ -20,6 +22,7 @@ const DIRECOES: Array[Vector2i] = [
 @export var idFontePortas: int = 1
 @export var idTilePortaEntrada: Vector2i = Vector2i(0, 1)
 @export var idTilePortaSaida: Vector2i = Vector2i(2, 1)
+@export var cenaMenuTorre: PackedScene
 
 var torresColocadas: Dictionary = {}
 var estadoGrid: Dictionary = {} #Armazena oe espaços livres/ocupados 
@@ -32,6 +35,7 @@ var caminhoAtual: Array[Vector2i] = []
 var linhaRota: Line2D
 var portaEntradaCentro: Vector2i
 var portaSaidaCentro: Vector2i
+var _menuTorre: MenuTorre = null
 
 func iniciarGrid() ->void:
 	estadoGrid.clear()
@@ -140,6 +144,8 @@ func _ready() -> void:
 	if mapa != null:
 		iniciarGrid()
 		atualizarRota()
+	
+	Arrasto.grid = self
 
 func _on_modo_remocao_alterado(ativo: bool) -> void:
 	if not ativo:
@@ -218,6 +224,8 @@ func tentaColocar(posMundo: Vector2, dados_Torre: dadosTorre = null) -> bool:
 	var torre := dado.scene.instantiate()
 	add_child(torre)
 	torre.global_position = celulaPglobal(celula)
+	if torre is Torre:
+		torre.configurar(dado, celula)
 	
 	torresColocadas[celula] = torre  
 	GerenteSelecaoTorre.clear()
@@ -238,11 +246,43 @@ func tentaRemover(posMundo: Vector2) -> bool:
 
 #inputs
 
+func torreEm(posMundo: Vector2) -> Torre:
+	var celula:= globalPcelula(posMundo)
+	if not torresColocadas.has(celula):
+		return null
+	return torresColocadas[celula] as Torre	
+
 func _process(_delta: float) -> void:
 	atualizarPreview(get_global_mouse_position())
 
+func abrirMenuTorre(torre: Torre) -> void:
+	if _menuTorre != null or cenaMenuTorre == null:
+		return
+	GerenteSelecaoTorre.clear()
+	_menuTorre = cenaMenuTorre.instantiate()
+	_menuTorre.torre = torre
+	_menuTorre.fechado.connect(_aoFecharMenuTorre)
+	get_tree().root.add_child(_menuTorre)
+	get_tree().paused = true
+
+func _aoFecharMenuTorre() -> void:
+	_menuTorre = null
+	get_tree().paused = false
+
 
 func _input(event: InputEvent) -> void:	
+	# Durante o arrasto de um chip, o soltar do mouse pertence ao Arrasto.
+	if Arrasto.emAndamento():
+		return
+
+	if event is InputEventMouseButton and event.pressed and event.double_click \
+			and event.button_index == MOUSE_BUTTON_RIGHT:
+		var torre:= torreEm(get_global_mouse_position())
+		if torre != null:
+			abrirMenuTorre(torre)
+			get_viewport().set_input_as_handled()
+			return
+	
 	if event is InputEventMouseButton and not event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if GerenteSelecaoTorre.modoRemocao:

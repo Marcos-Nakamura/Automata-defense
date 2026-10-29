@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dpghlrmmbsj8u"]
+
+[ext_resource type="Script" uid="uid://cjd0458wwit8v" path="res://Arrasto.gd" id="1_cqee8"]
+[ext_resource type="Texture2D" uid="uid://cgi5qaomw403u" path="res://Sprites/Assets Chips/Chip de Linguagem.png" id="1_jvbal"]
+
+[node name="Arrasto" type="CanvasLayer" unique_id=1332382476]
+layer = 50
+script = ExtResource("1_cqee8")
+
+[node name="Fantasma" type="TextureRect" parent="." unique_id=728972201]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_jvbal")
+stretch_mode = 2

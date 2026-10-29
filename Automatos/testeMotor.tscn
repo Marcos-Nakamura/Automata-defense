@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://rf1lio8a6jli"]
+
+[ext_resource type="Script" uid="uid://cjagcq7djtjjb" path="res://Automatos/testeMotor.gd" id="1_n8ism"]
+
+[node name="Node2D" type="Node2D" unique_id=84425592]
+script = ExtResource("1_n8ism")

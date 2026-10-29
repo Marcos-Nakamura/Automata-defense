@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b082ksrqwtue7"]
+
+[ext_resource type="Script" uid="uid://b021dth725hfh" path="res://CelulaChip.gd" id="1_eq712"]
+[ext_resource type="Texture2D" uid="uid://cgi5qaomw403u" path="res://Sprites/Assets Chips/Chip de Linguagem.png" id="1_xdmfc"]
+[ext_resource type="Texture2D" uid="uid://bn1hedtca1qon" path="res://Sprites/Assets Chips/Chip de Linguagem Selected.png" id="2_eq712"]
+
+[node name="CelulaChip" type="Control" unique_id=1731614577]
+custom_minimum_size = Vector2(22, 26)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_eq712")
+
+[node name="Botao" type="TextureButton" parent="." unique_id=781950171]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 18.0
+offset_bottom = 17.0
+size_flags_horizontal = 4
+keep_pressed_outside = true
+texture_normal = ExtResource("1_xdmfc")
+texture_pressed = ExtResource("2_eq712")
+texture_hover = ExtResource("1_xdmfc")
+
+[node name="Nome" type="Label" parent="." unique_id=1291162191]
+custom_minimum_size = Vector2(22, 8)
+layout_mode = 0
+offset_top = 18.0
+offset_right = 22.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true

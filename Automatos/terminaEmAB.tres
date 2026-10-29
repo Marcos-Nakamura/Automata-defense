@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="AutomatoAFD" format=3 uid="uid://bqcuupdsd0gf7"]
+
+[ext_resource type="Script" uid="uid://bvtvx6nver6d2" path="res://Automatos/EstadoAFD.gd" id="1_ccb6d"]
+[ext_resource type="Script" uid="uid://bjnbel51r7o64" path="res://Automatos/AutomatoAFD.gd" id="2_tobho"]
+[ext_resource type="Script" uid="uid://cr3wfmp5o4j0r" path="res://Automatos/TransicaoAFD.gd" id="3_7ghog"]
+
+[sub_resource type="Resource" id="Resource_ccb6d"]
+script = ExtResource("1_ccb6d")
+nome = "q0"
+metadata/_custom_type_script = "uid://bvtvx6nver6d2"
+
+[sub_resource type="Resource" id="Resource_tobho"]
+script = ExtResource("1_ccb6d")
+id = 1
+nome = "q1"
+metadata/_custom_type_script = "uid://bvtvx6nver6d2"
+
+[sub_resource type="Resource" id="Resource_7ghog"]
+script = ExtResource("1_ccb6d")
+id = 2
+nome = "q2"
+ehFinal = true
+metadata/_custom_type_script = "uid://bvtvx6nver6d2"
+
+[sub_resource type="Resource" id="Resource_vm310"]
+script = ExtResource("3_7ghog")
+simbolo = "a"
+destino = 1
+metadata/_custom_type_script = "uid://cr3wfmp5o4j0r"
+
+[sub_resource type="Resource" id="Resource_4fisl"]
+script = ExtResource("3_7ghog")
+simbolo = "b"
+metadata/_custom_type_script = "uid://cr3wfmp5o4j0r"
+
+[sub_resource type="Resource" id="Resource_lmev2"]
+script = ExtResource("3_7ghog")
+origem = 1
+simbolo = "a"
+destino = 1
+metadata/_custom_type_script = "uid://cr3wfmp5o4j0r"
+
+[sub_resource type="Resource" id="Resource_ugp0j"]
+script = ExtResource("3_7ghog")
+origem = 1
+simbolo = "b"
+destino = 2
+metadata/_custom_type_script = "uid://cr3wfmp5o4j0r"
+
+[sub_resource type="Resource" id="Resource_iwxog"]
+script = ExtResource("3_7ghog")
+origem = 2
+simbolo = "a"
+destino = 1
+metadata/_custom_type_script = "uid://cr3wfmp5o4j0r"
+
+[sub_resource type="Resource" id="Resource_7c5qo"]
+script = ExtResource("3_7ghog")
+origem = 2
+simbolo = "b"
+metadata/_custom_type_script = "uid://cr3wfmp5o4j0r"
+
+[resource]
+script = ExtResource("2_tobho")
+nome = "termina em ab"
+alfabeto = Array[String](["a", "b"])
+estados = Array[ExtResource("1_ccb6d")]([SubResource("Resource_ccb6d"), SubResource("Resource_tobho"), SubResource("Resource_7ghog")])
+transicoes = Array[ExtResource("3_7ghog")]([SubResource("Resource_vm310"), SubResource("Resource_4fisl"), SubResource("Resource_lmev2"), SubResource("Resource_ugp0j"), SubResource("Resource_iwxog"), SubResource("Resource_7c5qo")])
+metadata/_custom_type_script = "uid://bjnbel51r7o64"

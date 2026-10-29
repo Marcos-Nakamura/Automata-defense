@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://d3ayb50qf2dbd"]
+
+[ext_resource type="Script" uid="uid://bx11wn7mhpnrx" path="res://MenuTorre.gd" id="1_1cp0e"]
+[ext_resource type="Texture2D" uid="uid://dy2437bfmws37" path="res://Sprites/Menu Torre/ChipGrande.png" id="2_nhqep"]
+[ext_resource type="Texture2D" uid="uid://inupondawfse" path="res://Sprites/Menu Torre/BarraConexao.png" id="2_oa583"]
+[ext_resource type="Texture2D" uid="uid://c1sicwlqowgnl" path="res://Sprites/Menu Torre/SlotVazio.png" id="3_3raw4"]
+[ext_resource type="Texture2D" uid="uid://b4id7e1igfgu2" path="res://Sprites/Menu Torre/x.png" id="5_3raw4"]
+[ext_resource type="Texture2D" uid="uid://bc814mec0k1vy" path="res://Sprites/Menu Torre/Seta.png" id="6_4wjpp"]
+
+[node name="MenuTorre" type="CanvasLayer" unique_id=831158632]
+script = ExtResource("1_1cp0e")
+texturaChip = ExtResource("2_nhqep")
+texturaVazio = ExtResource("3_3raw4")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=1884780708]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3)
+
+[node name="Conteudo" type="Control" parent="." unique_id=1450924169]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Ilustracao" type="TextureRect" parent="Conteudo" unique_id=1044149767]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Barra" type="NinePatchRect" parent="Conteudo" unique_id=750561490]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_oa583")
+patch_margin_top = 28
+patch_margin_bottom = 28
+axis_stretch_vertical = 1
+
+[node name="Slots" type="Control" parent="Conteudo" unique_id=763505310]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="BotaoX" type="TextureButton" parent="Conteudo" unique_id=128480388]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("5_3raw4")
+
+[node name="Lista" type="ColorRect" parent="Conteudo" unique_id=597325911]
+visible = false
+layout_mode = 0
+offset_right = 68.0
+offset_bottom = 84.0
+color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+
+[node name="Linhas" type="VBoxContainer" parent="Conteudo/Lista" unique_id=815555539]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 44.0
+offset_bottom = 42.0
+theme_override_constants/separation = 0
+
+[node name="SetaAnterior" type="TextureButton" parent="Conteudo/Lista" unique_id=1078903969]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 75.0
+offset_right = 44.0
+offset_bottom = 115.0
+texture_normal = ExtResource("6_4wjpp")
+flip_h = true
+
+[node name="SetaProxima" type="TextureButton" parent="Conteudo/Lista" unique_id=1800437365]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 75.0
+offset_right = 96.0
+offset_bottom = 115.0
+texture_normal = ExtResource("6_4wjpp")

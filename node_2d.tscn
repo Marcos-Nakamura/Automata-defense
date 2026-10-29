@@ -5,15 +5,24 @@
 [ext_resource type="Texture2D" uid="uid://d1dtfkxsdecen" path="res://Sprites/torre_teste.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://ch184jln14e8q" path="res://Sprites/marretaRemover.png" id="2_rj586"]
 [ext_resource type="Script" uid="uid://hwmebajhp84u" path="res://botaoTorre.gd" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://d3ayb50qf2dbd" path="res://menu_torre.tscn" id="4_k73cj"]
 [ext_resource type="Resource" uid="uid://cjwsu20ergjcl" path="res://torre 1.tres" id="5_q6r6c"]
 [ext_resource type="Texture2D" uid="uid://dhcw6lcbfdxej" path="res://Sprites/Botão Remover.png" id="6_d21ai"]
+[ext_resource type="Texture2D" uid="uid://bocx12msaha64" path="res://Sprites/Botão Atômato.png" id="7_4d7sh"]
 [ext_resource type="Script" uid="uid://dgl2tarw31jci" path="res://botaoRemocao.gd" id="7_rj586"]
+[ext_resource type="Script" uid="uid://ci7xy07504ytu" path="res://botaoAutomato.gd" id="8_ir8iy"]
+[ext_resource type="PackedScene" uid="uid://gxe48htjsvwj" path="res://automatos.tscn" id="9_hqns4"]
+[ext_resource type="Texture2D" uid="uid://easwwjlgyaqx" path="res://Sprites/Assets Chips/Seta Esquerda.png" id="10_0h7mo"]
+[ext_resource type="Script" uid="uid://b2mpoyvfrds0t" path="res://PainelChips.gd" id="10_nr8wp"]
+[ext_resource type="Texture2D" uid="uid://c0qblgsretael" path="res://Sprites/Assets Chips/Seta Direita.png" id="11_nr8wp"]
+[ext_resource type="PackedScene" uid="uid://b082ksrqwtue7" path="res://celula_chip.tscn" id="12_ta5nu"]
 
 [node name="Cena Fase Teste" type="Node2D" unique_id=1035388960 node_paths=PackedStringArray("mapa")]
 script = ExtResource("1_0e48y")
 mapa = NodePath("Mapa de jogo")
 torreAtalho1 = ExtResource("5_q6r6c")
 texturaRemocao = ExtResource("2_rj586")
+cenaMenuTorre = ExtResource("4_k73cj")
 metadata/_edit_horizontal_guides_ = [-53.0]
 
 [node name="Mapa de jogo" type="TileMapLayer" parent="." unique_id=1906429474]
@@ -38,6 +47,60 @@ texture_hover = ExtResource("6_d21ai")
 texture_disabled = ExtResource("6_d21ai")
 texture_focused = ExtResource("6_d21ai")
 script = ExtResource("7_rj586")
+
+[node name="BotaoAutomato" type="TextureButton" parent="Gui" unique_id=853619810]
+offset_left = 337.0
+offset_top = 217.0
+offset_right = 383.0
+offset_bottom = 233.0
+texture_normal = ExtResource("7_4d7sh")
+texture_pressed = ExtResource("7_4d7sh")
+texture_hover = ExtResource("7_4d7sh")
+texture_disabled = ExtResource("7_4d7sh")
+texture_focused = ExtResource("7_4d7sh")
+script = ExtResource("8_ir8iy")
+cenaEditor = ExtResource("9_hqns4")
+
+[node name="PainelChips" type="HBoxContainer" parent="Gui" unique_id=478560685 node_paths=PackedStringArray("abridor")]
+offset_left = 306.0
+offset_top = 144.0
+offset_right = 414.0
+offset_bottom = 198.0
+theme_override_constants/separation = 0
+script = ExtResource("10_nr8wp")
+cenaCelulaChip = ExtResource("12_ta5nu")
+abridor = NodePath("../BotaoAutomato")
+
+[node name="SetaEsquerda" type="TextureButton" parent="Gui/PainelChips" unique_id=858036577]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(1, 1)
+texture_normal = ExtResource("10_0h7mo")
+texture_pressed = ExtResource("10_0h7mo")
+texture_hover = ExtResource("10_0h7mo")
+texture_disabled = ExtResource("10_0h7mo")
+texture_focused = ExtResource("10_0h7mo")
+
+[node name="Pagina" type="HBoxContainer" parent="Gui/PainelChips" unique_id=1484770479]
+custom_minimum_size = Vector2(72, 54)
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="SetaDireita" type="TextureButton" parent="Gui/PainelChips" unique_id=424540156]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(1, 1)
+texture_normal = ExtResource("11_nr8wp")
+texture_pressed = ExtResource("11_nr8wp")
+texture_hover = ExtResource("11_nr8wp")
+texture_disabled = ExtResource("11_nr8wp")
+texture_focused = ExtResource("11_nr8wp")
 
 [node name="TorreTeste" type="TextureButton" parent="." unique_id=422387802]
 offset_left = 318.0

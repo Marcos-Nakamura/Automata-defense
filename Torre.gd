@@ -10,6 +10,7 @@ var chips: Array[AutomatoAFD] = []
 func configurar(d: dadosTorre, c: Vector2i) ->void:
 	dados =  d
 	celula = c
+	add_to_group("torres")
 	_ajustarSlots()
 
 func _ajustarSlots() -> void:

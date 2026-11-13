@@ -14,8 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://gxe48htjsvwj" path="res://automatos.tscn" id="9_hqns4"]
 [ext_resource type="Texture2D" uid="uid://easwwjlgyaqx" path="res://Sprites/Assets Chips/Seta Esquerda.png" id="10_0h7mo"]
 [ext_resource type="Script" uid="uid://b2mpoyvfrds0t" path="res://PainelChips.gd" id="10_nr8wp"]
+[ext_resource type="Texture2D" uid="uid://d4d3x3egcg03j" path="res://Sprites/Assets Chips/RemoverIdle.png" id="11_k73cj"]
 [ext_resource type="Texture2D" uid="uid://c0qblgsretael" path="res://Sprites/Assets Chips/Seta Direita.png" id="11_nr8wp"]
+[ext_resource type="Script" uid="uid://duqprsorbnccr" path="res://Lixeira.gd" id="12_rjqkl"]
 [ext_resource type="PackedScene" uid="uid://b082ksrqwtue7" path="res://celula_chip.tscn" id="12_ta5nu"]
+[ext_resource type="Texture2D" uid="uid://c4wpuenusagok" path="res://Sprites/Assets Chips/Remover selecionado.png" id="14_fs4d3"]
+[ext_resource type="Texture2D" uid="uid://qwen5bahb1pi" path="res://Sprites/Assets Chips/Remover.png" id="17_flf07"]
 
 [node name="Cena Fase Teste" type="Node2D" unique_id=1035388960 node_paths=PackedStringArray("mapa")]
 script = ExtResource("1_0e48y")
@@ -37,10 +41,10 @@ tile_map_data = PackedByteArray("AAARAAEAAAABAAEAAAASAAEAAAABAAEAAAASAAIAAAABAAE
 tile_set = ExtResource("1_wtcfe")
 
 [node name="BotaoRemocao" type="TextureButton" parent="Gui" unique_id=1103001026]
-offset_left = 337.0
-offset_top = 253.0
-offset_right = 383.0
-offset_bottom = 269.0
+offset_left = 338.0
+offset_top = 145.0
+offset_right = 384.0
+offset_bottom = 161.0
 texture_normal = ExtResource("6_d21ai")
 texture_pressed = ExtResource("6_d21ai")
 texture_hover = ExtResource("6_d21ai")
@@ -49,10 +53,10 @@ texture_focused = ExtResource("6_d21ai")
 script = ExtResource("7_rj586")
 
 [node name="BotaoAutomato" type="TextureButton" parent="Gui" unique_id=853619810]
-offset_left = 337.0
-offset_top = 217.0
-offset_right = 383.0
-offset_bottom = 233.0
+offset_left = 319.0
+offset_top = 253.0
+offset_right = 365.0
+offset_bottom = 269.0
 texture_normal = ExtResource("7_4d7sh")
 texture_pressed = ExtResource("7_4d7sh")
 texture_hover = ExtResource("7_4d7sh")
@@ -61,11 +65,24 @@ texture_focused = ExtResource("7_4d7sh")
 script = ExtResource("8_ir8iy")
 cenaEditor = ExtResource("9_hqns4")
 
+[node name="Lixeira" type="TextureRect" parent="Gui" unique_id=1299228502]
+offset_left = 379.0
+offset_top = 253.0
+offset_right = 395.0
+offset_bottom = 269.0
+mouse_filter = 2
+texture = ExtResource("11_k73cj")
+stretch_mode = 2
+script = ExtResource("12_rjqkl")
+texturaIdle = ExtResource("11_k73cj")
+texturaEmCima = ExtResource("17_flf07")
+texturaSelecionada = ExtResource("14_fs4d3")
+
 [node name="PainelChips" type="HBoxContainer" parent="Gui" unique_id=478560685 node_paths=PackedStringArray("abridor")]
 offset_left = 306.0
-offset_top = 144.0
+offset_top = 180.0
 offset_right = 414.0
-offset_bottom = 198.0
+offset_bottom = 234.0
 theme_override_constants/separation = 0
 script = ExtResource("10_nr8wp")
 cenaCelulaChip = ExtResource("12_ta5nu")

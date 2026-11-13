@@ -11,6 +11,7 @@ var _origem:= Vector2.ZERO
 var chip: AutomatoAFD = null
 var _torreSobMouse: Torre = null
 var grid: Node = null
+var lixeira: Lixeira = null
 
 func preparar(c: AutomatoAFD) -> void:
 	_candidato = c
@@ -25,8 +26,12 @@ func _input(event: InputEvent) -> void:
 	
 	if event is InputEventMouseMotion:
 		var pos:= get_viewport().get_mouse_position()
-		if chip == null and pos.distance_to(_origem) >= LIMIAR:
-			_comecar()
+		if chip == null:
+			if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+				_candidato = null
+				return
+			if pos.distance_to(_origem) >= LIMIAR:
+				_comecar()
 		if chip != null:
 			_mover(pos)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.is_pressed():
@@ -52,10 +57,22 @@ func _mover(pos: Vector2) -> void:
 		_torreSobMouse = torre
 	if torre != null:
 		_pintar(torre, Color(0.5, 1, 0.5) if torre.podeReceber(chip) else Color(1, 0.5, 0.5))
+	
+	if _lixeiraValida():
+		lixeira.texture = lixeira.texturaEmCima if lixeira.mouseEmCima() else lixeira.texturaIdle
 
 func _soltar() -> void:
-	if _torreSobMouse != null and _torreSobMouse.podeReceber(chip):
+	var c:= chip
+	
+	if _lixeiraValida() and lixeira.mouseEmCima():
+		lixeira.texture = lixeira.texturaSelecionada
+		var popup:= InventarioChips.pedirRemocao(c)
+		popup.respondido.connect(func(_confirmou):
+			if _lixeiraValida():
+				lixeira.texture = lixeira.texturaIdle)
+	elif _torreSobMouse != null and _torreSobMouse.podeReceber(chip):
 		_torreSobMouse.colocar(chip)
+	
 	_pintar(_torreSobMouse, Color.WHITE)
 	_torreSobMouse = null
 	chip = null
@@ -67,7 +84,8 @@ func _pintar(torre: Torre, cor: Color) -> void:
 	if torre != null and is_instance_valid(torre):
 		torre.modulate = cor
 
-
+func _lixeiraValida() -> bool:
+	return lixeira != null and is_instance_valid(lixeira)
 
 
 

@@ -18,6 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://dgvsgb7k3xyj3" path="res://Sprites/AssetsTelaAutomatos/BotaoInicial.png" id="13_xms2c"]
 [ext_resource type="Texture2D" uid="uid://d3pmoldrnelyk" path="res://Sprites/AssetsTelaAutomatos/IconeTesteRemovEstado.png" id="14_w2n1w"]
 [ext_resource type="Texture2D" uid="uid://lnu1262hubjk" path="res://Sprites/Assets Chips/Botão Salvar.png" id="15_w2n1w"]
+[ext_resource type="Texture2D" uid="uid://d4d3x3egcg03j" path="res://Sprites/Assets Chips/RemoverIdle.png" id="16_qgxfb"]
+[ext_resource type="Texture2D" uid="uid://qwen5bahb1pi" path="res://Sprites/Assets Chips/Remover.png" id="16_vsjxo"]
+[ext_resource type="Texture2D" uid="uid://c4wpuenusagok" path="res://Sprites/Assets Chips/Remover selecionado.png" id="17_qgxfb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ag12"]
 texture = ExtResource("1_lu0jm")
@@ -231,6 +234,15 @@ texture_normal = ExtResource("15_w2n1w")
 texture_pressed = ExtResource("15_w2n1w")
 texture_hover = ExtResource("15_w2n1w")
 texture_disabled = ExtResource("15_w2n1w")
+
+[node name="Delete" type="TextureButton" parent="Interface/TaskBar" unique_id=724893168]
+custom_minimum_size = Vector2(18, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(1, 1)
+texture_normal = ExtResource("16_qgxfb")
+texture_pressed = ExtResource("17_qgxfb")
+texture_hover = ExtResource("16_vsjxo")
 
 [node name="PainelEstado" type="VBoxContainer" parent="Interface" unique_id=922228229]
 layout_mode = 0

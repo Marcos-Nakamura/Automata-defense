@@ -28,6 +28,7 @@ signal fechado
 @onready var campoNome: LineEdit = $Interface/PainelNome/CampoNome
 @onready var aviso: Label = $Interface/Aviso
 @onready var fundoFora: Control = $FundoFora
+@onready var apagarBtn: TextureButton = $Interface/TaskBar/Delete
 
 
 var chipOriginal: AutomatoAFD =  null
@@ -60,6 +61,9 @@ func _ready() -> void:
 	addBtn.toggled.connect(_onAdicionarAlternado)
 	ligaBtn.toggled.connect(_onLigarAlternado)
 	removBtn.toggled.connect(_onRemoverAlternado)
+	apagarBtn.pressed.connect(_onApagarPressionado)
+	apagarBtn.disabled = (chipOriginal == null)
+	apagarBtn.self_modulate = Color(1, 1, 1, 0.35) if apagarBtn.disabled else Color.WHITE
 	
 	painelEstado.visible = false
 	caixaFinal.toggle_mode = true
@@ -446,3 +450,25 @@ func _criarVisual(estado: EstadoAFD) -> void:
 	visual.movido.connect(areaMontagem.queue_redraw)
 	visual.arrastavel = _podeArrastar()
 	areaMontagem.queue_redraw()
+
+func _onApagarPressionado() -> void:
+	var popup:= InventarioChips.pedirRemocao(chipOriginal)
+	popup.respondido.connect(func(confirmou: bool):
+		if confirmou:
+			fechar())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	

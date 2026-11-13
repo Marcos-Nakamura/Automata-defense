@@ -22,6 +22,7 @@ func _ready() -> void:
 	setaDireita.pressed.connect(virarPagina.bind(1))
 	InventarioChips.alterado.connect(_onInventarioAlterado)
 	InventarioChips.editado.connect(reconstruir)
+	InventarioChips.removido.connect(reconstruir)  
 	Arrasto.terminado.connect(reconstruir)
 	
 	if abridor != null:

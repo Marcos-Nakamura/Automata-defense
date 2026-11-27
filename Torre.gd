@@ -3,9 +3,16 @@ class_name Torre
 
 signal chipsAlterados
 
+const TOLERANCIA_MIRA:= 5.0                    # graus de erro aceitos para atirar
+
+var alvo: Inimigo
+var _disparou:= false                          # já atirou neste alvo
 var dados: dadosTorre
 var celula: Vector2i
 var chips: Array[AutomatoAFD] = []
+var _recarga:= 0.0
+
+@onready var canhao: Sprite2D = $Canhao
 
 func configurar(d: dadosTorre, c: Vector2i) ->void:
 	dados =  d
@@ -77,7 +84,62 @@ func aceita(palavra: String) -> bool:
 			return true
 	return false
 
+func alcance() -> float:
+	return dados.alcance if dados != null else 0.0
 
+func pronta() -> bool:
+	return _recarga <= 0.0 and dados != null and dados.cenaProjetil != null
+
+func _process(delta: float) -> void:
+	if _recarga > 0.0:
+		_recarga -= delta
+
+	if not alvoValido():
+		return
+
+	var angulo:= (alvo.global_position - global_position).angle()
+	var passo:= deg_to_rad(dados.velocidadeRotacao) * delta
+	canhao.rotation = rotate_toward(canhao.rotation, angulo, passo)
+
+	var alinhado:= absf(angle_difference(canhao.rotation, angulo)) <= deg_to_rad(TOLERANCIA_MIRA)
+	if pronta() and not _disparou and alinhado:
+		_disparar()
+
+
+func definirAlvo(a: Inimigo) -> void:
+	alvo = a
+	_disparou = false
+
+
+func soltarAlvo() -> void:
+	alvo = null
+	_disparou = false
+
+
+# o alvo existe, está vivo, e nenhuma outra torre atirou nele
+func alvoValido() -> bool:
+	if not is_instance_valid(alvo) or alvo._chegou:
+		return false
+	return _disparou or not alvo.alvejado
+
+
+# o projétil sai da ponta do cano
+func _disparar() -> void:
+	_recarga = 1.0 / maxf(dados.cadencia, 0.01)
+	_disparou = true
+	alvo.alvejado = true
+	var p: Projetil = dados.cenaProjetil.instantiate()
+	p.alvo = alvo
+	get_parent().add_child(p)
+	p.global_position = global_position + Vector2.from_angle(canhao.rotation) * 8.0
+
+func atirar(alvo: Inimigo) -> void:
+	_recarga = 1.0 / maxf(dados.cadencia, 0.01)
+	alvo.alvejado = true
+	var p: Projetil = dados.cenaProjetil.instantiate()
+	p.alvo = alvo
+	get_parent().add_child(p)
+	p.global_position = global_position
 
 
 

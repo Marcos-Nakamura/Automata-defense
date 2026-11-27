@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bgonlntm13mmg"]
+
+[ext_resource type="Texture2D" uid="uid://4quvh8o48cl2" path="res://Sprites/Torres/Torre 1/Projétil.png" id="1_4dvx7"]
+[ext_resource type="Script" uid="uid://cpgmflhlo8t8c" path="res://Projetil.gd" id="1_e138m"]
+
+[node name="Projetil" type="Node2D" unique_id=2017070485]
+script = ExtResource("1_e138m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1586304728]
+texture = ExtResource("1_4dvx7")

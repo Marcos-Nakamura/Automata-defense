@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ch184jln14e8q" path="res://Sprites/marretaRemover.png" id="2_rj586"]
 [ext_resource type="Script" uid="uid://hwmebajhp84u" path="res://botaoTorre.gd" id="3_epypp"]
 [ext_resource type="PackedScene" uid="uid://d3ayb50qf2dbd" path="res://menu_torre.tscn" id="4_k73cj"]
+[ext_resource type="PackedScene" uid="uid://briea0vuoi25d" path="res://inimigo.tscn" id="5_7vxoj"]
 [ext_resource type="Resource" uid="uid://cjwsu20ergjcl" path="res://torre 1.tres" id="5_q6r6c"]
 [ext_resource type="Texture2D" uid="uid://dhcw6lcbfdxej" path="res://Sprites/Botão Remover.png" id="6_d21ai"]
 [ext_resource type="Texture2D" uid="uid://bocx12msaha64" path="res://Sprites/Botão Atômato.png" id="7_4d7sh"]
@@ -27,6 +28,7 @@ mapa = NodePath("Mapa de jogo")
 torreAtalho1 = ExtResource("5_q6r6c")
 texturaRemocao = ExtResource("2_rj586")
 cenaMenuTorre = ExtResource("4_k73cj")
+cenaInimigo = ExtResource("5_7vxoj")
 metadata/_edit_horizontal_guides_ = [-53.0]
 
 [node name="Mapa de jogo" type="TileMapLayer" parent="." unique_id=1906429474]

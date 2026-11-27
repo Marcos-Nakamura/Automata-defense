@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="dadosTorre" format=3 uid="uid://cjwsu20ergjcl"]
 
 [ext_resource type="Script" uid="uid://cihr0o71m0m7k" path="res://dadosTorre.gd" id="1_3xc3a"]
+[ext_resource type="PackedScene" uid="uid://bgonlntm13mmg" path="res://projetil.tscn" id="1_d7u6s"]
 [ext_resource type="Texture2D" uid="uid://d1dtfkxsdecen" path="res://Sprites/torre_teste.png" id="1_k2emu"]
 [ext_resource type="Texture2D" uid="uid://cd3ue54d1mesk" path="res://Sprites/Menu Torre/TorreGrande.png" id="2_4badt"]
 [ext_resource type="PackedScene" uid="uid://bvkvfplgavr83" path="res://torre_teste.tscn" id="2_8sypj"]
@@ -10,4 +11,5 @@ script = ExtResource("1_3xc3a")
 icone = ExtResource("1_k2emu")
 scene = ExtResource("2_8sypj")
 ilustracao = ExtResource("2_4badt")
+cenaProjetil = ExtResource("1_d7u6s")
 metadata/_custom_type_script = "uid://cihr0o71m0m7k"

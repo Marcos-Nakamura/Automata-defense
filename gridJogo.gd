@@ -23,6 +23,7 @@ const DIRECOES: Array[Vector2i] = [
 @export var idTilePortaEntrada: Vector2i = Vector2i(0, 1)
 @export var idTilePortaSaida: Vector2i = Vector2i(2, 1)
 @export var cenaMenuTorre: PackedScene
+@export var cenaInimigo: PackedScene
 
 var torresColocadas: Dictionary = {}
 var estadoGrid: Dictionary = {} #Armazena oe espaços livres/ocupados 
@@ -36,6 +37,10 @@ var linhaRota: Line2D
 var portaEntradaCentro: Vector2i
 var portaSaidaCentro: Vector2i
 var _menuTorre: MenuTorre = null
+var distancias: Dictionary = {}
+var proximaCelula: Dictionary = {}
+var torresPorCelula: Dictionary = {}
+var circuloAlcance: Line2D     
 
 func iniciarGrid() ->void:
 	estadoGrid.clear()
@@ -88,30 +93,18 @@ func ehCaminhavel(celula: Vector2i) -> bool:
 		return false
 	return estadoGrid[celula] != "ocupada"
 
+
 func calcularCaminho() -> Array[Vector2i]:
-	if portasEntrada.is_empty() or portasSaida.is_empty():
+	if not proximaCelula.has(portaEntradaCentro):
 		return []
-		
-	var fila: Array[Vector2i] = []
-	var veioDe: Dictionary = {}
-	
-	fila.append(portaEntradaCentro)
-	veioDe[portaEntradaCentro] = portaEntradaCentro
-	
-	
-	while not fila.is_empty():
-		var atual: Vector2i = fila.pop_front()
-		
-		if atual == portaSaidaCentro:
-			return reconstruirCaminho(atual, veioDe)
-		
-		for direcao in DIRECOES:
-			var vizinho: Vector2i = atual + direcao
-			if ehCaminhavel(vizinho) and not veioDe.has(vizinho):
-				veioDe[vizinho] = atual
-				fila.append(vizinho)
-	
-	return []
+
+	var caminho: Array[Vector2i] = []
+	var atual:= portaEntradaCentro
+	while atual != portaSaidaCentro:
+		caminho.append(atual)
+		atual = proximaCelula[atual]
+	caminho.append(atual)
+	return caminho
 
 
 func reconstruirCaminho(destino: Vector2i, veioDe: Dictionary) -> Array[Vector2i]:
@@ -128,10 +121,12 @@ func reconstruirCaminho(destino: Vector2i, veioDe: Dictionary) -> Array[Vector2i
 	
 
 func atualizarRota() -> void:
+	calcularMapaDistancias()
 	caminhoAtual = calcularCaminho()
 	linhaRota.clear_points()
 	for celula in caminhoAtual:
 		linhaRota.add_point(linhaRota.to_local(celulaPglobal(celula)))
+	recalcularAlcances()
 
 
 func _ready() -> void:
@@ -157,6 +152,12 @@ func setPrevia() -> void:
 	previaT.visible = false
 	add_child(previaT)
 	
+	circuloAlcance = Line2D.new()
+	circuloAlcance.width = 1.0
+	circuloAlcance.closed = true
+	circuloAlcance.antialiased = false
+	circuloAlcance.z_index = 103
+	previaT.add_child(circuloAlcance)
 	
 	iconeRemocao = Sprite2D.new() 
 	iconeRemocao.visible = false
@@ -175,6 +176,10 @@ func setRota() -> void:
 
 func torreEstaSelecionada(data: dadosTorre) -> void:
 	previaT.texture = data.icone
+	circuloAlcance.clear_points()
+	var raio:= data.alcance * mapa.tile_set.tile_size.x
+	for i in range(32):
+		circuloAlcance.add_point(Vector2.from_angle(TAU * i / 32.0) * raio)
 
 func torreNaoEstaSelecionada() -> void:
 	previaT.visible = false
@@ -200,34 +205,38 @@ func atualizarPreview(pos_mouse: Vector2) -> void:
 	hoverCelula = celula
 	previaT.visible = true
 	previaT.global_position = celulaPglobal(celula)
-	previaT.modulate = espacoL if estaLivre(celula) else espacoO
+	previaT.modulate = espacoL if estaLivre(celula) and not celulaTemInimigo(celula) else espacoO
+	
+
 #Colocação
 
 func tentaColocar(posMundo: Vector2, dados_Torre: dadosTorre = null) -> bool:
 	var dado: dadosTorre = dados_Torre if dados_Torre != null else GerenteSelecaoTorre.torreSelecionada
 	if dado == null:
 		return false
-	
-	if dado.scene == null:                                                
-		push_error("dadosTorre sem cena: %s" % dado.resource_path)           
-		return false                 
-	
-	var celula := globalPcelula(posMundo)
-	if not estaLivre(celula):
+
+	if dado.scene == null:
+		push_error("dadosTorre sem cena: %s" % dado.resource_path)
 		return false
-	
+
+	var celula:= globalPcelula(posMundo)
+	if not estaLivre(celula) or celulaTemInimigo(celula):         
+		return false
+
 	estadoGrid[celula] = "ocupada"
-	if calcularCaminho().is_empty():
+	calcularMapaDistancias()                                       
+	if calcularCaminho().is_empty() or not _inimigosChegamNaSaida():   
 		estadoGrid[celula] = "livre"
+		calcularMapaDistancias()                                  
 		return false
-	
-	var torre := dado.scene.instantiate()
+
+	var torre:= dado.scene.instantiate()
 	add_child(torre)
 	torre.global_position = celulaPglobal(celula)
 	if torre is Torre:
 		torre.configurar(dado, celula)
-	
-	torresColocadas[celula] = torre  
+
+	torresColocadas[celula] = torre
 	GerenteSelecaoTorre.clear()
 	atualizarRota()
 	return true
@@ -244,6 +253,93 @@ func tentaRemover(posMundo: Vector2) -> bool:
 	atualizarRota()
 	return true
 
+
+func calcularMapaDistancias() -> void:
+	distancias.clear()
+	proximaCelula.clear()
+	if portasSaida.is_empty():
+		return
+
+	var fila: Array[Vector2i] = []
+	fila.append(portaSaidaCentro)
+	distancias[portaSaidaCentro] = 0
+	proximaCelula[portaSaidaCentro] = portaSaidaCentro
+
+	while not fila.is_empty():
+		var atual: Vector2i = fila.pop_front()
+		for direcao in DIRECOES:
+			var vizinho: Vector2i = atual + direcao
+			if ehCaminhavel(vizinho) and not distancias.has(vizinho):
+				distancias[vizinho] = distancias[atual] + 1
+				proximaCelula[vizinho] = atual
+				fila.append(vizinho)
+
+
+func soltarInimigo(ehCivil: bool) -> void:
+	if cenaInimigo == null or portasEntrada.is_empty():
+		return
+	var e: Inimigo = cenaInimigo.instantiate()
+	e.ehCivil = ehCivil
+	e.grid = self
+	add_child(e)
+	e.comecarEm(portaEntradaCentro)
+
+
+func celulaTemInimigo(c: Vector2i) -> bool:
+	for e in get_tree().get_nodes_in_group("inimigos"):
+		if e.celulaAtual == c or e.celulaAlvo == c:
+			return true
+	return false
+
+
+func _inimigosChegamNaSaida() -> bool:
+	for e in get_tree().get_nodes_in_group("inimigos"):
+		if not distancias.has(e.celulaAlvo):
+			return false
+	return true
+
+func recalcularAlcances() -> void:
+	torresPorCelula.clear()
+	for torre in torresColocadas.values():
+		if not torre is Torre:
+			continue
+		var raio: float = torre.alcance()
+		var r:= ceili(raio)
+		for dx in range(-r, r + 1):
+			for dy in range(-r, r + 1):
+				var d:= Vector2i(dx, dy)
+				var c: Vector2i = torre.celula + d
+				if Vector2(d).length() <= raio and estadoGrid.has(c):
+					if not torresPorCelula.has(c):
+						torresPorCelula[c] = []
+					torresPorCelula[c].append(torre)
+
+
+# só escolhe alvo para torres sem um; a torre mira e atira sozinha
+func _mirar() -> void:
+	# 1) solta alvos que sumiram ou saíram do alcance
+	for t in torresColocadas.values():
+		if not t is Torre:
+			continue
+		if not t.alvoValido() or not torresPorCelula.get(globalPcelula(t.alvo.global_position), []).has(t):
+			t.soltarAlvo()
+
+	# 2) para cada torre sem alvo, o inimigo ao alcance mais perto da saída
+	var escolhidos: Dictionary = {}               # torre -> inimigo
+	for e in get_tree().get_nodes_in_group("inimigos"):
+		if e.alvejado or e._chegou:
+			continue
+		var c:= globalPcelula(e.global_position)
+		for t in torresPorCelula.get(c, []):
+			if t.alvo != null:
+				continue
+			if not escolhidos.has(t) \
+					or distancias.get(e.celulaAlvo, 99999) < distancias.get(escolhidos[t].celulaAlvo, 99999):
+				escolhidos[t] = e
+
+	for t in escolhidos:
+		t.definirAlvo(escolhidos[t])
+
 #inputs
 
 func torreEm(posMundo: Vector2) -> Torre:
@@ -254,6 +350,7 @@ func torreEm(posMundo: Vector2) -> Torre:
 
 func _process(_delta: float) -> void:
 	atualizarPreview(get_global_mouse_position())
+	_mirar()
 
 func abrirMenuTorre(torre: Torre) -> void:
 	if _menuTorre != null or cenaMenuTorre == null:
@@ -298,3 +395,7 @@ func _input(event: InputEvent) -> void:
 				GerenteSelecaoTorre.select(torreAtalho1)
 		elif event.keycode == KEY_R:
 			GerenteSelecaoTorre.ativarModoRemocao()	
+		elif event.keycode == KEY_I:                 # >>> TEMPORÁRIO: inimigo
+			soltarInimigo(false)
+		elif event.keycode == KEY_O:                 # >>> TEMPORÁRIO: civil
+			soltarInimigo(true)

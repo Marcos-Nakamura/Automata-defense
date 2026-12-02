@@ -11,6 +11,8 @@ var dados: dadosTorre
 var celula: Vector2i
 var chips: Array[AutomatoAFD] = []
 var _recarga:= 0.0
+var _vetor:= PackedByteArray()                 # OU das respostas dos chips desta torre
+var _vetorValido:= false
 
 @onready var canhao: Sprite2D = $Canhao
 
@@ -19,6 +21,8 @@ func configurar(d: dadosTorre, c: Vector2i) ->void:
 	celula = c
 	add_to_group("torres")
 	_ajustarSlots()
+	chipsAlterados.connect(_invalidarVetor)
+	Reconhecimento.respostasMudaram.connect(_invalidarVetor)
 
 func _ajustarSlots() -> void:
 	while chips.size() < capacidade():
@@ -84,6 +88,32 @@ func aceita(palavra: String) -> bool:
 			return true
 	return false
 
+func _invalidarVetor() -> void:
+	_vetorValido = false
+
+
+func _montarVetor() -> void:
+	_vetor = PackedByteArray()
+	_vetor.resize(Reconhecimento.banco.palavras.size())   # começa tudo 0
+	for c in chips:
+		if c == null:
+			continue
+		var v:= Reconhecimento.vetorDe(c)
+		for id in v.size():
+			if v[id] == 1:
+				_vetor[id] = 1
+	_vetorValido = true
+
+
+func reconhece(idPalavra: int) -> bool:
+	if Reconhecimento.banco == null:
+		return true                            # fase sem linguagens: comportamento antigo
+	if idPalavra < 0:
+		return false
+	if not _vetorValido:
+		_montarVetor()
+	return _vetor[idPalavra] == 1
+
 func alcance() -> float:
 	return dados.alcance if dados != null else 0.0
 
@@ -120,8 +150,9 @@ func soltarAlvo() -> void:
 func alvoValido() -> bool:
 	if not is_instance_valid(alvo) or alvo._chegou:
 		return false
+	if not reconhece(alvo.idPalavra):
+		return false
 	return _disparou or not alvo.alvejado
-
 
 # o projétil sai da ponta do cano
 func _disparar() -> void:

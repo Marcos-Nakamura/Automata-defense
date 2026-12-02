@@ -12,13 +12,15 @@ var celulaAtual: Vector2i
 var celulaAlvo: Vector2i
 var _chegou:= false
 var alvejado:= false
+var idPalavra:= -1                     # posição da palavra no BancoPalavras; -1 = sem palavra
 
 @onready var sprite: Sprite2D = $Sprite2D
-
+@onready var rotulo: Label = $Palavra
 
 func _ready() -> void:
 	add_to_group("inimigos")
 	z_index = 101                      # acima da linha da rota (100)
+	rotulo.text = palavra
 
 	var tex:= texturaCivil if ehCivil else texturaInimigo
 	if tex == null:

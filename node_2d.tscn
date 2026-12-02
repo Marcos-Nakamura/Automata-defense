@@ -22,13 +22,15 @@
 [ext_resource type="Texture2D" uid="uid://c4wpuenusagok" path="res://Sprites/Assets Chips/Remover selecionado.png" id="14_fs4d3"]
 [ext_resource type="Texture2D" uid="uid://qwen5bahb1pi" path="res://Sprites/Assets Chips/Remover.png" id="17_flf07"]
 
-[node name="Cena Fase Teste" type="Node2D" unique_id=1035388960 node_paths=PackedStringArray("mapa")]
+[node name="Cena Fase Teste" type="Node2D" unique_id=1035388960 node_paths=PackedStringArray("mapa", "rotuloLinguagens")]
 script = ExtResource("1_0e48y")
 mapa = NodePath("Mapa de jogo")
 torreAtalho1 = ExtResource("5_q6r6c")
 texturaRemocao = ExtResource("2_rj586")
 cenaMenuTorre = ExtResource("4_k73cj")
 cenaInimigo = ExtResource("5_7vxoj")
+nivelMax = 2
+rotuloLinguagens = NodePath("Gui/Linguagens")
 metadata/_edit_horizontal_guides_ = [-53.0]
 
 [node name="Mapa de jogo" type="TileMapLayer" parent="." unique_id=1906429474]
@@ -120,6 +122,15 @@ texture_pressed = ExtResource("11_nr8wp")
 texture_hover = ExtResource("11_nr8wp")
 texture_disabled = ExtResource("11_nr8wp")
 texture_focused = ExtResource("11_nr8wp")
+
+[node name="Linguagens" type="Label" parent="Gui" unique_id=1409289963]
+offset_left = 312.0
+offset_top = 56.0
+offset_right = 412.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 6
+autowrap_mode = 3
 
 [node name="TorreTeste" type="TextureButton" parent="." unique_id=422387802]
 offset_left = 318.0

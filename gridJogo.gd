@@ -24,6 +24,14 @@ const DIRECOES: Array[Vector2i] = [
 @export var idTilePortaSaida: Vector2i = Vector2i(2, 1)
 @export var cenaMenuTorre: PackedScene
 @export var cenaInimigo: PackedScene
+@export_group("Linguagens")
+@export var semente:= 42                       # 0 = aleatória a cada partida
+@export var nivelMin:= 1
+@export var nivelMax:= 5
+@export var palavrasPorGrupo:= 250
+@export_range(0.0, 1.0) var proporcaoCivis:= 0.3
+@export var alfabeto: Array[String] = ["a", "b", "c"]
+@export var rotuloLinguagens: Label
 
 var torresColocadas: Dictionary = {}
 var estadoGrid: Dictionary = {} #Armazena oe espaços livres/ocupados 
@@ -41,6 +49,8 @@ var distancias: Dictionary = {}
 var proximaCelula: Dictionary = {}
 var torresPorCelula: Dictionary = {}
 var circuloAlcance: Line2D     
+var linguagens: Array[Linguagem] = []
+var banco: BancoPalavras = null
 
 func iniciarGrid() ->void:
 	estadoGrid.clear()
@@ -128,6 +138,18 @@ func atualizarRota() -> void:
 		linhaRota.add_point(linhaRota.to_local(celulaPglobal(celula)))
 	recalcularAlcances()
 
+func _iniciarLinguagens() -> void:
+	var s:= semente if semente != 0 else randi()
+	var gerador:= GeradorLinguagens.new(alfabeto, s)
+	linguagens = gerador.gerarPar(nivelMin, nivelMax)
+	if linguagens.size() < 2:
+		push_error("gridJogo: o gerador não achou um par de linguagens.")
+		return
+	banco = BancoPalavras.new(gerador, linguagens, palavrasPorGrupo, s)
+	Reconhecimento.configurar(banco)
+	if rotuloLinguagens != null:
+		rotuloLinguagens.text = "L1: %s\n\nL2: %s" % [linguagens[0].descricao(), linguagens[1].descricao()]
+	print("linguagens: semente ", s)
 
 func _ready() -> void:
 	setPrevia()
@@ -141,6 +163,7 @@ func _ready() -> void:
 		atualizarRota()
 	
 	Arrasto.grid = self
+	_iniciarLinguagens()
 
 func _on_modo_remocao_alterado(ativo: bool) -> void:
 	if not ativo:
@@ -275,11 +298,14 @@ func calcularMapaDistancias() -> void:
 				fila.append(vizinho)
 
 
-func soltarInimigo(ehCivil: bool) -> void:
-	if cenaInimigo == null or portasEntrada.is_empty():
+func soltarInimigo() -> void:
+	if cenaInimigo == null or portasEntrada.is_empty() or banco == null:
 		return
+	var id:= banco.sortearEntidade(proporcaoCivis)
 	var e: Inimigo = cenaInimigo.instantiate()
-	e.ehCivil = ehCivil
+	e.idPalavra = id
+	e.palavra = banco.palavras[id]
+	e.ehCivil = banco.ehCivil(id)
 	e.grid = self
 	add_child(e)
 	e.comecarEm(portaEntradaCentro)
@@ -331,7 +357,7 @@ func _mirar() -> void:
 			continue
 		var c:= globalPcelula(e.global_position)
 		for t in torresPorCelula.get(c, []):
-			if t.alvo != null:
+			if t.alvo != null or not t.reconhece(e.idPalavra):
 				continue
 			if not escolhidos.has(t) \
 					or distancias.get(e.celulaAlvo, 99999) < distancias.get(escolhidos[t].celulaAlvo, 99999):
@@ -395,7 +421,5 @@ func _input(event: InputEvent) -> void:
 				GerenteSelecaoTorre.select(torreAtalho1)
 		elif event.keycode == KEY_R:
 			GerenteSelecaoTorre.ativarModoRemocao()	
-		elif event.keycode == KEY_I:                 # >>> TEMPORÁRIO: inimigo
-			soltarInimigo(false)
-		elif event.keycode == KEY_O:                 # >>> TEMPORÁRIO: civil
-			soltarInimigo(true)
+		elif event.keycode == KEY_I:
+			soltarInimigo()

@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://gxe48htjsvwj"]
+[gd_scene format=3 uid="uid://gxe48htjsvwj"]
 
 [ext_resource type="Script" uid="uid://b4747etea2s4y" path="res://EditorAutomato.gd" id="1_172f6"]
 [ext_resource type="Texture2D" uid="uid://dj16y1q61bsoj" path="res://Sprites/AssetsTelaAutomatos/Area de montagem.png" id="1_lu0jm"]
@@ -21,114 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://d4d3x3egcg03j" path="res://Sprites/Assets Chips/RemoverIdle.png" id="16_qgxfb"]
 [ext_resource type="Texture2D" uid="uid://qwen5bahb1pi" path="res://Sprites/Assets Chips/Remover.png" id="16_vsjxo"]
 [ext_resource type="Texture2D" uid="uid://c4wpuenusagok" path="res://Sprites/Assets Chips/Remover selecionado.png" id="17_qgxfb"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7ag12"]
-texture = ExtResource("1_lu0jm")
-texture_region_size = Vector2i(18, 18)
-0:0/0 = 0
-0:0/0/terrain_set = 0
-0:0/0/terrains_peering_bit/bottom_right_corner = 0
-1:0/0 = 0
-1:0/0/terrain_set = 0
-1:0/0/terrains_peering_bit/bottom_right_corner = 0
-1:0/0/terrains_peering_bit/bottom_side = 0
-1:0/0/terrains_peering_bit/bottom_left_corner = 0
-2:0/0 = 0
-2:0/0/terrain_set = 0
-2:0/0/terrains_peering_bit/bottom_left_corner = 0
-0:1/0 = 0
-0:1/0/terrain_set = 0
-0:1/0/terrains_peering_bit/right_side = 0
-0:1/0/terrains_peering_bit/bottom_right_corner = 0
-0:1/0/terrains_peering_bit/top_right_corner = 0
-1:1/0 = 0
-1:1/0/terrain_set = 0
-1:1/0/terrain = 0
-1:1/0/terrains_peering_bit/right_side = 0
-1:1/0/terrains_peering_bit/bottom_right_corner = 0
-1:1/0/terrains_peering_bit/bottom_side = 0
-1:1/0/terrains_peering_bit/bottom_left_corner = 0
-1:1/0/terrains_peering_bit/left_side = 0
-1:1/0/terrains_peering_bit/top_left_corner = 0
-1:1/0/terrains_peering_bit/top_side = 0
-1:1/0/terrains_peering_bit/top_right_corner = 0
-2:1/0 = 0
-2:1/0/terrain_set = 0
-2:1/0/terrains_peering_bit/bottom_left_corner = 0
-2:1/0/terrains_peering_bit/left_side = 0
-2:1/0/terrains_peering_bit/top_left_corner = 0
-0:2/0 = 0
-0:2/0/terrain_set = 0
-0:2/0/terrains_peering_bit/top_right_corner = 0
-1:2/0 = 0
-1:2/0/terrain_set = 0
-1:2/0/terrains_peering_bit/top_left_corner = 0
-1:2/0/terrains_peering_bit/top_side = 0
-1:2/0/terrains_peering_bit/top_right_corner = 0
-2:2/0 = 0
-2:2/0/terrain_set = 0
-2:2/0/terrains_peering_bit/top_left_corner = 0
-
-[sub_resource type="TileSet" id="TileSet_060vi"]
-tile_size = Vector2i(18, 18)
-terrain_set_0/mode = 0
-terrain_set_0/terrain_0/name = "Montagem"
-terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_7ag12")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_172f6"]
-texture = ExtResource("2_7ag12")
-texture_region_size = Vector2i(18, 18)
-0:0/0 = 0
-0:0/0/terrain_set = 0
-0:0/0/terrains_peering_bit/bottom_right_corner = 0
-1:0/0 = 0
-1:0/0/terrain_set = 0
-1:0/0/terrains_peering_bit/bottom_right_corner = 0
-1:0/0/terrains_peering_bit/bottom_side = 0
-1:0/0/terrains_peering_bit/bottom_left_corner = 0
-2:0/0 = 0
-2:0/0/terrain_set = 0
-2:0/0/terrains_peering_bit/bottom_left_corner = 0
-0:1/0 = 0
-0:1/0/terrain_set = 0
-0:1/0/terrains_peering_bit/right_side = 0
-0:1/0/terrains_peering_bit/bottom_right_corner = 0
-0:1/0/terrains_peering_bit/top_right_corner = 0
-1:1/0 = 0
-1:1/0/terrain_set = 0
-1:1/0/terrain = 0
-1:1/0/terrains_peering_bit/right_side = 0
-1:1/0/terrains_peering_bit/bottom_right_corner = 0
-1:1/0/terrains_peering_bit/bottom_side = 0
-1:1/0/terrains_peering_bit/bottom_left_corner = 0
-1:1/0/terrains_peering_bit/left_side = 0
-1:1/0/terrains_peering_bit/top_left_corner = 0
-1:1/0/terrains_peering_bit/top_side = 0
-1:1/0/terrains_peering_bit/top_right_corner = 0
-2:1/0 = 0
-2:1/0/terrain_set = 0
-2:1/0/terrains_peering_bit/bottom_left_corner = 0
-2:1/0/terrains_peering_bit/left_side = 0
-2:1/0/terrains_peering_bit/top_left_corner = 0
-0:2/0 = 0
-0:2/0/terrain_set = 0
-0:2/0/terrains_peering_bit/top_right_corner = 0
-1:2/0 = 0
-1:2/0/terrain_set = 0
-1:2/0/terrains_peering_bit/top_left_corner = 0
-1:2/0/terrains_peering_bit/top_side = 0
-1:2/0/terrains_peering_bit/top_right_corner = 0
-2:2/0 = 0
-2:2/0/terrain_set = 0
-2:2/0/terrains_peering_bit/top_left_corner = 0
-
-[sub_resource type="TileSet" id="TileSet_g4v7s"]
-tile_size = Vector2i(18, 18)
-terrain_set_0/mode = 0
-terrain_set_0/terrain_0/name = " Taskbar"
-terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_172f6")
+[ext_resource type="PackedScene" uid="uid://bpuxtuul1qe74" path="res://painel_linguagens.tscn" id="22_x7c1u"]
 
 [node name="Automatos" type="CanvasLayer" unique_id=1742982351]
 script = ExtResource("1_172f6")
@@ -143,32 +36,53 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5)
 
+[node name="BloqueioEsquerda" type="Control" parent="." unique_id=40685479]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 134.0
+offset_bottom = 290.0
+
 [node name="MolduraMontagem" type="Control" parent="." unique_id=696108557]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 48.0
-offset_top = 71.0
-offset_right = 336.0
+offset_left = 128.0
+offset_top = 53.0
+offset_right = 416.0
 offset_bottom = 269.0
 
 [node name="MolduraBarra" type="Control" parent="." unique_id=1401903266]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 84.0
-offset_top = 43.0
-offset_right = 300.0
-offset_bottom = 97.0
+offset_left = 164.0
+offset_top = 25.0
+offset_right = 380.0
+offset_bottom = 79.0
 
-[node name="Area de montagem" type="TileMapLayer" parent="." unique_id=240781543]
-position = Vector2(84, 17)
-tile_map_data = PackedByteArray("AAABAAQAAAABAAEAAAACAAQAAAABAAEAAAACAAUAAAABAAEAAAABAAUAAAABAAEAAAAAAAUAAAABAAEAAAAAAAQAAAABAAEAAAAAAAMAAAABAAAAAAABAAMAAAABAAAAAAACAAMAAAABAAAAAAADAAQAAAABAAEAAAADAAUAAAABAAEAAAADAAMAAAABAAAAAAAEAAQAAAABAAEAAAAEAAUAAAABAAEAAAAEAAMAAAABAAAAAAAFAAQAAAABAAEAAAAFAAUAAAABAAEAAAAFAAMAAAABAAAAAAAGAAQAAAABAAEAAAAGAAUAAAABAAEAAAAGAAMAAAABAAAAAAAHAAQAAAABAAEAAAAHAAUAAAABAAEAAAAHAAMAAAABAAAAAAAIAAQAAAABAAEAAAAIAAUAAAABAAEAAAAIAAMAAAABAAAAAAAJAAQAAAABAAEAAAAJAAUAAAABAAEAAAAJAAMAAAABAAAAAAAKAAQAAAABAAEAAAAKAAUAAAABAAEAAAAKAAMAAAABAAAAAAALAAQAAAABAAEAAAALAAUAAAABAAEAAAALAAMAAAABAAAAAAALAAYAAAABAAEAAAAKAAYAAAABAAEAAAAJAAYAAAABAAEAAAALAAcAAAABAAEAAAAKAAcAAAABAAEAAAAJAAcAAAABAAEAAAALAAgAAAABAAEAAAAKAAgAAAABAAEAAAAJAAgAAAABAAEAAAALAAkAAAABAAEAAAAKAAkAAAABAAEAAAAJAAkAAAABAAEAAAALAAoAAAABAAEAAAAKAAoAAAABAAEAAAAJAAoAAAABAAEAAAALAAsAAAABAAEAAAAKAAsAAAABAAEAAAAJAAsAAAABAAEAAAAIAAsAAAABAAEAAAAIAAoAAAABAAEAAAAIAAkAAAABAAEAAAAHAAsAAAABAAEAAAAHAAoAAAABAAEAAAAHAAkAAAABAAEAAAAGAAsAAAABAAEAAAAGAAoAAAABAAEAAAAGAAkAAAABAAEAAAAFAAsAAAABAAEAAAAFAAoAAAABAAEAAAAFAAkAAAABAAEAAAAEAAsAAAABAAEAAAAEAAoAAAABAAEAAAAEAAkAAAABAAEAAAADAAsAAAABAAEAAAADAAoAAAABAAEAAAADAAkAAAABAAEAAAACAAsAAAABAAEAAAACAAoAAAABAAEAAAACAAkAAAABAAEAAAABAAsAAAABAAEAAAABAAoAAAABAAEAAAABAAkAAAABAAEAAAAAAAsAAAABAAEAAAAAAAoAAAABAAEAAAAAAAkAAAABAAEAAAAAAAgAAAABAAEAAAABAAgAAAABAAEAAAACAAgAAAABAAEAAAAAAAcAAAABAAEAAAABAAcAAAABAAEAAAACAAcAAAABAAEAAAAAAAYAAAABAAEAAAABAAYAAAABAAEAAAACAAYAAAABAAEAAAADAAYAAAABAAEAAAADAAcAAAABAAEAAAAEAAYAAAABAAEAAAAEAAcAAAABAAEAAAAEAAgAAAABAAEAAAADAAgAAAABAAEAAAAFAAYAAAABAAEAAAAFAAcAAAABAAEAAAAFAAgAAAABAAEAAAAGAAYAAAABAAEAAAAGAAcAAAABAAEAAAAHAAcAAAABAAEAAAAHAAgAAAABAAEAAAAGAAgAAAABAAEAAAAHAAYAAAABAAEAAAAIAAYAAAABAAEAAAAIAAcAAAABAAEAAAAIAAgAAAABAAEAAAD//wUAAAABAAEAAAD//wQAAAABAAEAAAD//wMAAAABAAAAAAD//wYAAAABAAEAAAD//wcAAAABAAEAAAAMAAQAAAABAAEAAAAMAAUAAAABAAEAAAAMAAMAAAABAAAAAAAMAAYAAAABAAEAAAAMAAcAAAABAAEAAAAMAAgAAAABAAEAAAAMAAkAAAABAAEAAAAMAAoAAAABAAEAAAAMAAsAAAABAAEAAAAMAAwAAAABAAEAAAALAAwAAAABAAEAAAAKAAwAAAABAAEAAAAJAAwAAAABAAEAAAAIAAwAAAABAAEAAAAHAAwAAAABAAEAAAAGAAwAAAABAAEAAAAFAAwAAAABAAEAAAAEAAwAAAABAAEAAAADAAwAAAABAAEAAAACAAwAAAABAAEAAAABAAwAAAABAAEAAAAAAA0AAAABAAIAAAABAA0AAAABAAIAAAACAA0AAAABAAIAAAADAA0AAAABAAIAAAAEAA0AAAABAAIAAAAFAA0AAAABAAIAAAAGAA0AAAABAAIAAAAHAA0AAAABAAIAAAAIAA0AAAABAAIAAAAJAA0AAAABAAIAAAAKAA0AAAABAAIAAAALAA0AAAABAAIAAAAMAA0AAAABAAIAAAANAAQAAAACAAEAAAANAAUAAAACAAEAAAANAAMAAAACAAAAAAANAAYAAAACAAEAAAANAAcAAAACAAEAAAANAAgAAAACAAEAAAANAAkAAAACAAEAAAANAAoAAAACAAEAAAANAAsAAAACAAEAAAANAAwAAAACAAEAAAANAA0AAAACAAIAAAD//wkAAAABAAEAAAD//woAAAABAAEAAAAAAAwAAAABAAEAAAD//w0AAAABAAIAAAD//wwAAAABAAEAAAD//wsAAAABAAEAAAD+/wwAAAAAAAEAAAD+/wsAAAAAAAEAAAD+/woAAAAAAAEAAAD+/w0AAAAAAAIAAAD+/wkAAAAAAAEAAAD//wgAAAABAAEAAAD+/wgAAAAAAAEAAAD+/wcAAAAAAAEAAAD+/wYAAAAAAAEAAAD+/wUAAAAAAAEAAAD+/wQAAAAAAAEAAAD+/wMAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_060vi")
-rendering_quadrant_size = 18
+[node name="AreaMontagem" type="NinePatchRect" parent="." unique_id=456501419]
+offset_left = 128.0
+offset_top = 53.0
+offset_right = 416.0
+offset_bottom = 269.0
+texture = ExtResource("1_lu0jm")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[node name="TaskBar" type="TileMapLayer" parent="." unique_id=114242968]
-position = Vector2(66, 7)
-tile_map_data = PackedByteArray("AAALAAMAAAABAAEAAAAMAAMAAAACAAEAAAAMAAQAAAACAAIAAAALAAQAAAABAAIAAAAKAAQAAAABAAIAAAAKAAMAAAABAAEAAAAKAAIAAAABAAAAAAALAAIAAAABAAAAAAAMAAIAAAACAAAAAAAJAAQAAAABAAIAAAAJAAMAAAABAAEAAAAJAAIAAAABAAAAAAAIAAQAAAABAAIAAAAIAAMAAAABAAEAAAAIAAIAAAABAAAAAAAHAAQAAAABAAIAAAAHAAMAAAABAAEAAAAHAAIAAAABAAAAAAAGAAQAAAABAAIAAAAGAAMAAAABAAEAAAAGAAIAAAABAAAAAAAFAAQAAAABAAIAAAAFAAMAAAABAAEAAAAFAAIAAAABAAAAAAAEAAQAAAABAAIAAAAEAAMAAAABAAEAAAAEAAIAAAABAAAAAAADAAQAAAABAAIAAAADAAMAAAABAAEAAAADAAIAAAABAAAAAAACAAQAAAABAAIAAAACAAMAAAABAAEAAAACAAIAAAABAAAAAAABAAQAAAAAAAIAAAABAAMAAAAAAAEAAAABAAIAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_g4v7s")
+[node name="Taskbar" type="NinePatchRect" parent="." unique_id=178534420]
+offset_left = 164.0
+offset_top = 25.0
+offset_right = 380.0
+offset_bottom = 79.0
+texture = ExtResource("2_7ag12")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="Interface" type="Control" parent="." unique_id=68875489]
 layout_mode = 3
@@ -179,19 +93,19 @@ mouse_filter = 2
 
 [node name="AreaMontagem" type="Control" parent="Interface" unique_id=290898726]
 anchors_preset = 0
-offset_left = 66.0
-offset_top = 89.0
-offset_right = 318.0
+offset_left = 146.0
+offset_top = 71.0
+offset_right = 398.0
 offset_bottom = 251.0
 script = ExtResource("5_675xm")
 texturaInicial = ExtResource("6_et62k")
 
 [node name="TaskBar" type="HBoxContainer" parent="Interface" unique_id=301049032]
 layout_mode = 0
-offset_left = 102.0
-offset_top = 61.0
-offset_right = 282.0
-offset_bottom = 79.0
+offset_left = 182.0
+offset_top = 43.0
+offset_right = 362.0
+offset_bottom = 61.0
 theme_override_constants/separation = 0
 
 [node name="addButton" type="TextureButton" parent="Interface/TaskBar" unique_id=593359263]
@@ -246,9 +160,9 @@ texture_hover = ExtResource("16_vsjxo")
 
 [node name="PainelEstado" type="VBoxContainer" parent="Interface" unique_id=922228229]
 layout_mode = 0
-offset_left = 64.0
+offset_left = 146.0
 offset_top = 215.0
-offset_right = 82.0
+offset_right = 164.0
 offset_bottom = 251.0
 tooltip_text = "Estado Final
 "
@@ -275,19 +189,22 @@ texture_hover = ExtResource("13_xms2c")
 texture_disabled = ExtResource("13_xms2c")
 texture_focused = ExtResource("13_xms2c")
 
-[node name="PainelAlfabeto" type="HBoxContainer" parent="Interface" unique_id=902203241]
+[node name="PainelAlfabeto" type="GridContainer" parent="Interface" unique_id=865545772]
 layout_mode = 0
-offset_left = 277.0
-offset_top = 90.0
-offset_right = 317.0
-offset_bottom = 130.0
+offset_left = 9.0
+offset_top = 176.0
+offset_right = 119.0
+offset_bottom = 238.0
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 7
 
 [node name="PainelLigação" type="HBoxContainer" parent="Interface" unique_id=731701831]
 visible = false
 layout_mode = 0
-offset_left = 276.0
+offset_left = 356.0
 offset_top = 211.0
-offset_right = 316.0
+offset_right = 396.0
 offset_bottom = 251.0
 
 [node name="PainelNome" type="HBoxContainer" parent="Interface" unique_id=507643195]
@@ -308,6 +225,14 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 offset_transform_enabled = true
-offset_transform_position = Vector2(70, 254)
+offset_transform_position = Vector2(150, 254)
 theme_override_colors/font_color = Color(0.8980392, 0, 0, 1)
 theme_override_font_sizes/font_size = 8
+
+[node name="PainelLinguagens" parent="Interface" unique_id=2122602138 instance=ExtResource("22_x7c1u")]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 12.0
+offset_right = 42.0
+offset_bottom = 52.0
+fixo = true

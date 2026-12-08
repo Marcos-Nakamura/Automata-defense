@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://caoqhwxib645q"]
+
+[sub_resource type="GDScript" id="GDScript_qx2kw"]
+script/source = "extends Node
+
+@export var semente:= 42
+@export var quantasLinguagens:= 2
+@export var nivelMin:= 1
+@export var nivelMax:= 3
+@export var quantidade:= 250       # palavras por linguagem e de civis
+@export var propCivis:= 0.3
+@export var sobreposicao:= 0.4
+
+
+func _ready() -> void:
+	var alfabeto: Array[String] = []
+	for c in \"abcdefghijklmnopqrstuvwxyz\":
+		alfabeto.append(c)
+
+	var inicio:= Time.get_ticks_msec()
+	var gerador:= GeradorFase.new(alfabeto, semente, sobreposicao)
+	var linguagens:= gerador.gerar(quantasLinguagens, nivelMin, nivelMax)
+	if linguagens.is_empty():
+		print(\"o gerador não achou as linguagens\")
+		return
+	print(\"--- %d linguagens geradas em %d ms ---\" % [linguagens.size(), Time.get_ticks_msec() - inicio])
+	for k in linguagens.size():
+		var l:= linguagens[k]
+		print(\"  L%d (nível %d, %d estados, %d caracteres): %s\" % [k + 1, l.nivel, l.estados, l.descricaoCurta().length(), l.descricaoCurta()])
+
+	inicio = Time.get_ticks_msec()
+	var banco:= BancoFase.new(linguagens, alfabeto, quantidade, semente)
+	print(\"--- banco, montado em %d ms ---\" % (Time.get_ticks_msec() - inicio))
+	for k in linguagens.size():
+		print(\"  L%d: %d palavras\" % [k + 1, banco.porLinguagem[k].size()])
+	print(\"  civis: %d palavras\" % banco.civis.size())
+	print(\"  total no banco: %d\" % banco.palavras.size())
+
+	var usadas: Array[String] = []
+	for l in linguagens:
+		for s in l.letras:
+			if not usadas.has(s):
+				usadas.append(s)
+	var dificeis:= 0
+	for id in banco.civis:
+		var soUsadas:= true
+		for s in banco.palavras[id]:
+			if not usadas.has(s):
+				soUsadas = false
+				break
+		if soUsadas:
+			dificeis += 1
+	print(\"  civis difíceis (só letras usadas): %d de %d\" % [dificeis, banco.civis.size()])
+
+	print(\"--- 10 entidades sorteadas ---\")
+	for n in 10:
+		var id:= banco.sortearEntidade(propCivis)
+		print(\"  %-8s %s\" % [banco.palavras[id], _rotulo(banco, id)])
+
+	var nCivis:= 0
+	for n in 1000:
+		if banco.ehCivil(banco.sortearEntidade(propCivis)):
+			nCivis += 1
+	print(\"--- 1000 sorteios: %d civis (pedido: %d) ---\" % [nCivis, int(propCivis * 1000)])
+
+	print(\"--- conferência com o motor dos chips ---\")
+	for k in linguagens.size():
+		var chip:= linguagens[k].tabela.paraAutomato(\"L%d\" % (k + 1))
+		var t0:= Time.get_ticks_usec()
+		var v:= banco.vetorDoChip(chip)
+		var ms:= (Time.get_ticks_usec() - t0) / 1000.0
+		var erros:= 0
+		for id in banco.palavras.size():
+			var esperado:= 1 if (banco.mascara[id] & (1 << k)) != 0 else 0
+			if v[id] != esperado:
+				erros += 1
+		print(\"  %s chip L%d: %d erros, vetor em %.1f ms\" % [\"ok    \" if erros == 0 else \"FALHOU\", k + 1, erros, ms])
+
+
+func _rotulo(banco: BancoFase, id: int) -> String:
+	if banco.ehCivil(id):
+		return \"civil\"
+	var nomes: Array[String] = []
+	for k in banco.porLinguagem.size():
+		if banco.mascara[id] & (1 << k):
+			nomes.append(\"L%d\" % (k + 1))
+	return \"inimigo (\" + \" e \".join(PackedStringArray(nomes)) + \")\"
+"
+
+[node name="testeFase" type="Node" unique_id=490017257]
+script = SubResource("GDScript_qx2kw")

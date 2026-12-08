@@ -14,6 +14,7 @@ var alfabeto: Array[String] = []
 var limitesNivel: Array[int] = [2, 3, 4, 6]
 var universo: Array[String] = []  # todas as palavras possíveis de 5 a 7 letras
 var rng:= RandomNumberGenerator.new()
+var limiteDescricao:= 0           # 0 = sem limite; senão, máximo de caracteres de descricaoCurta()
 
 
 func _init(alf: Array[String], semente: int) -> void:
@@ -205,6 +206,8 @@ func avaliar(t: TabelaAFD, predicado: String) -> Linguagem:
 				l.transicoes += 1
 	l.nivel = nivelDe(l.estados)
 	l.aceitas = _classificar(minimo)
+	l.letras = alfabeto.duplicate()
+	l.universo = universo
 	return l
 
 
@@ -230,47 +233,14 @@ func gerar(nivelMin: int, nivelMax: int) -> Linguagem:
 		var l:= _sortear()
 		if l == null or l.nivel < nivelMin or l.nivel > nivelMax:
 			continue
+		if limiteDescricao > 0 and l.descricaoCurta().length() > limiteDescricao:
+			continue
 		var n:= l.quantasAceitas()
 		if n < MIN_PALAVRAS or universo.size() - n < MIN_PALAVRAS:
 			continue
 		return l
 	push_warning("GeradorLinguagens: nenhuma linguagem entre os níveis %d e %d." % [nivelMin, nivelMax])
 	return null
-
-
-# Duas linguagens em que cada uma tem palavras só dela e ainda sobram civis.
-func gerarPar(nivelMin: int, nivelMax: int) -> Array[Linguagem]:
-	var par: Array[Linguagem] = []
-	var l1:= gerar(nivelMin, nivelMax)
-	if l1 == null:
-		return par
-	for tentativa in TENTATIVAS:
-		var l2:= gerar(nivelMin, nivelMax)
-		if l2 == null:
-			break
-		if _parValido(l1, l2):
-			par.append(l1)
-			par.append(l2)
-			return par
-	push_warning("GeradorLinguagens: não achei um par válido.")
-	return par
-
-
-func _parValido(a: Linguagem, b: Linguagem) -> bool:
-	var soA:= 0
-	var soB:= 0
-	var nenhuma:= 0
-	for i in universo.size():
-		var x:= a.aceitas[i]
-		var y:= b.aceitas[i]
-		if x == 1 and y == 0:
-			soA += 1
-		elif x == 0 and y == 1:
-			soB += 1
-		elif x == 0 and y == 0:
-			nenhuma += 1
-	return soA >= MIN_PALAVRAS and soB >= MIN_PALAVRAS and nenhuma >= MIN_PALAVRAS
-
 
 func _sortear() -> Linguagem:
 	var tipo:= rng.randi_range(0, 8)

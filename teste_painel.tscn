@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cq88rv6jc8yeg"]
+
+[ext_resource type="PackedScene" uid="uid://bpuxtuul1qe74" path="res://painel_linguagens.tscn" id="2_np73a"]
+
+[sub_resource type="GDScript" id="GDScript_3okil"]
+script/source = "extends Node2D
+
+const TEXTOS: Array[String] = [
+	\"terminam com aa\",
+	\"têm pelo menos 2 c\",
+	\"não têm comprimento ímpar\",
+	\"contêm b\",
+	\"começam com ab\",
+	\"têm número par de a\",
+	\"começam e terminam com a\",
+	\"não repetem letra seguida\",
+]
+
+@onready var painel: PainelLinguagens = $PainelLinguagens
+
+
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	if event.keycode >= KEY_1 and event.keycode <= KEY_8:
+		var textos: Array[String] = []
+		textos.assign(TEXTOS.slice(0, event.keycode - KEY_0))
+		painel.configurar(textos)
+		painel.abrir()
+	elif event.keycode == KEY_SPACE:
+		painel.alternar()
+"
+
+[node name="TestePainel" type="Node2D" unique_id=749523269]
+script = SubResource("GDScript_3okil")
+
+[node name="PainelLinguagens" parent="." unique_id=2122602138 instance=ExtResource("2_np73a")]
+offset_left = 12.0
+offset_top = 40.0
+offset_right = 52.0
+offset_bottom = 80.0

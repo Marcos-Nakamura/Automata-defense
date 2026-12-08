@@ -22,7 +22,7 @@ signal fechado
 @onready var painelEstado: Control = $Interface/PainelEstado
 @onready var caixaFinal: TextureButton = $"Interface/PainelEstado/Caixa Final"
 @onready var botaoInicial: TextureButton = $"Interface/PainelEstado/BotaoInicial"
-@onready var painelAlfabeto: HBoxContainer = $Interface/PainelAlfabeto
+@onready var painelAlfabeto: GridContainer = $Interface/PainelAlfabeto
 @onready var painelLigacao: HBoxContainer = $"Interface/PainelLigação"
 @onready var painelNome: Control = $Interface/PainelNome
 @onready var campoNome: LineEdit = $Interface/PainelNome/CampoNome
@@ -45,6 +45,8 @@ var _botoesLigacao: Dictionary = {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not Reconhecimento.letras.is_empty():
+		simbolosDisponiveis = Reconhecimento.letras.duplicate()
 	fundoFora.gui_input.connect(_onFundoClicado)
 	
 	if chipOriginal != null:
@@ -52,8 +54,6 @@ func _ready() -> void:
 	else:
 		automato = AutomatoAFD.new()
 		automato.nome = ""
-		for s in simbolosDisponiveis:
-			automato.alfabeto.append(s)
 		
 	
 	areaMontagem.automato = automato
@@ -351,7 +351,13 @@ func _onLigacaoAlternada(s: String, ligado: bool) -> void:
 		selecionarLigacao(SEM_LIGACAO)
 
 func _montarPainelAlfabeto() -> void:
-	for s in simbolosDisponiveis:
+	var letras: Array[String] = simbolosDisponiveis.duplicate()
+	for s in automato.alfabeto:                # letras que um chip salvo em outra fase já usa
+		if not letras.has(s):
+			letras.append(s)
+	letras.sort()
+
+	for s in letras:
 		var b: BotaoSimbolo = cenaBotaoSimbolo.instantiate()
 		painelAlfabeto.add_child(b)
 		b.configurar(s)
@@ -365,6 +371,7 @@ func _atualizarPainelAlfabeto() -> void:
 		_botoesAlfabeto[s].definir(noAlfabeto, not _simboloEmUso(s))
 
 func _onAlfabetoAlternado(s: String, ligado: bool) -> void:
+	aviso.text = ""
 	if ligado and not automato.alfabeto.has(s):
 		automato.alfabeto.append(s)
 		automato.alfabeto.sort()
@@ -402,7 +409,10 @@ func _ligacaoExiste(par: Vector2i) -> bool:
 func criarTransicao(de: EstadoAFD, para: EstadoAFD) -> void:
 	var simbolo:= _primeiroSimboloLivre(de.id)
 	if simbolo == "":
-		push_warning("q%d já usa todos os símbolos do alfabeto." % de.id)
+		if automato.alfabeto.is_empty():
+			aviso.text = "Ligue ao menos uma letra."
+		else:
+			aviso.text = "q%d já usa todas as letras." % de.id
 		return
 	
 	var t := TransicaoAFD.new()

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b1akthq7seh1g"]
+
+[sub_resource type="GDScript" id="GDScript_a2xrr"]
+script/source = "extends Node
+
+const CENA_EDITOR:= preload(\"res://automatos.tscn\")
+
+@export var semente:= 42
+@export var quantasLinguagens:= 8
+@export var iniciais:= 3                # quantas começam reveladas
+
+
+func _ready() -> void:
+	var alfabeto: Array[String] = []
+	for c in \"abcdefghijklmnopqrstuvwxyz\":
+		alfabeto.append(c)
+
+	var gerador:= GeradorFase.new(alfabeto, semente)
+	var linguagens:= gerador.gerar(quantasLinguagens, 1, 3)
+	var banco:= BancoFase.new(linguagens, alfabeto, 250, semente)
+	Reconhecimento.configurar(banco, linguagens, alfabeto, iniciais)
+
+	var editor: EditorAutomato = CENA_EDITOR.instantiate()
+	add_child(editor)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_N:
+		Reconhecimento.revelar()
+"
+
+[node name="testeEditor" type="Node" unique_id=1761685836]
+script = SubResource("GDScript_a2xrr")

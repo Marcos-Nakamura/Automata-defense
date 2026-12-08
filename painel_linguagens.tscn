@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bpuxtuul1qe74"]
+
+[ext_resource type="Texture2D" uid="uid://c51j38ly8kn3x" path="res://Sprites/Assets linguagens/Pop up.png" id="1_hjh6g"]
+[ext_resource type="Script" uid="uid://bkcpp5d3wm5gd" path="res://PainelLinguagens.gd" id="2_3w8lc"]
+[ext_resource type="Texture2D" uid="uid://cqiryn1ytkvf8" path="res://Sprites/Assets linguagens/x maior.png" id="3_ilo62"]
+
+[node name="PainelLinguagens" type="NinePatchRect" unique_id=2122602138]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 0
+texture = ExtResource("1_hjh6g")
+region_rect = Rect2(12, 12, 34, 33)
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 10
+patch_margin_bottom = 9
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("2_3w8lc")
+
+[node name="Linhas" type="Control" parent="." unique_id=1798147383]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 78.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="BotaoFechar" type="TextureButton" parent="." unique_id=1248398813]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -4.0
+offset_right = 120.0
+offset_bottom = 36.0
+texture_normal = ExtResource("3_ilo62")

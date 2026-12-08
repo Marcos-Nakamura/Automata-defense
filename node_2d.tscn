@@ -21,16 +21,20 @@
 [ext_resource type="PackedScene" uid="uid://b082ksrqwtue7" path="res://celula_chip.tscn" id="12_ta5nu"]
 [ext_resource type="Texture2D" uid="uid://c4wpuenusagok" path="res://Sprites/Assets Chips/Remover selecionado.png" id="14_fs4d3"]
 [ext_resource type="Texture2D" uid="uid://qwen5bahb1pi" path="res://Sprites/Assets Chips/Remover.png" id="17_flf07"]
+[ext_resource type="Texture2D" uid="uid://bpb4uw8fuoyc" path="res://Sprites/Assets linguagens/Botão LInguagens.png" id="20_2nhjh"]
+[ext_resource type="Script" uid="uid://cwy7fxxw4siqj" path="res://BotaoLinguagens.gd" id="21_bjha6"]
+[ext_resource type="PackedScene" uid="uid://bpuxtuul1qe74" path="res://painel_linguagens.tscn" id="22_ei405"]
 
-[node name="Cena Fase Teste" type="Node2D" unique_id=1035388960 node_paths=PackedStringArray("mapa", "rotuloLinguagens")]
+[node name="Cena Fase Teste" type="Node2D" unique_id=1035388960 node_paths=PackedStringArray("mapa", "painelLinguagens")]
 script = ExtResource("1_0e48y")
 mapa = NodePath("Mapa de jogo")
 torreAtalho1 = ExtResource("5_q6r6c")
 texturaRemocao = ExtResource("2_rj586")
 cenaMenuTorre = ExtResource("4_k73cj")
 cenaInimigo = ExtResource("5_7vxoj")
-nivelMax = 2
-rotuloLinguagens = NodePath("Gui/Linguagens")
+painelLinguagens = NodePath("CamadaLinguagens/PainelLinguagens")
+quantasLinguagens = 8
+linguagensIniciais = 8
 metadata/_edit_horizontal_guides_ = [-53.0]
 
 [node name="Mapa de jogo" type="TileMapLayer" parent="." unique_id=1906429474]
@@ -45,9 +49,9 @@ tile_map_data = PackedByteArray("AAARAAEAAAABAAEAAAASAAEAAAABAAEAAAASAAIAAAABAAE
 tile_set = ExtResource("1_wtcfe")
 
 [node name="BotaoRemocao" type="TextureButton" parent="Gui" unique_id=1103001026]
-offset_left = 338.0
+offset_left = 337.0
 offset_top = 145.0
-offset_right = 384.0
+offset_right = 383.0
 offset_bottom = 161.0
 texture_normal = ExtResource("6_d21ai")
 texture_pressed = ExtResource("6_d21ai")
@@ -123,14 +127,14 @@ texture_hover = ExtResource("11_nr8wp")
 texture_disabled = ExtResource("11_nr8wp")
 texture_focused = ExtResource("11_nr8wp")
 
-[node name="Linguagens" type="Label" parent="Gui" unique_id=1409289963]
-offset_left = 312.0
-offset_top = 56.0
-offset_right = 412.0
-offset_bottom = 140.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 6
-autowrap_mode = 3
+[node name="BotaoLinguagens" type="TextureButton" parent="Gui" unique_id=2135310704 node_paths=PackedStringArray("painel")]
+offset_left = 337.0
+offset_top = 109.0
+offset_right = 383.0
+offset_bottom = 149.0
+texture_normal = ExtResource("20_2nhjh")
+script = ExtResource("21_bjha6")
+painel = NodePath("../../CamadaLinguagens/PainelLinguagens")
 
 [node name="TorreTeste" type="TextureButton" parent="." unique_id=422387802]
 offset_left = 318.0
@@ -144,3 +148,11 @@ texture_disabled = ExtResource("2_0e48y")
 texture_focused = ExtResource("2_0e48y")
 script = ExtResource("3_epypp")
 dados = ExtResource("5_q6r6c")
+
+[node name="CamadaLinguagens" type="CanvasLayer" parent="." unique_id=22249893]
+
+[node name="PainelLinguagens" parent="CamadaLinguagens" unique_id=2122602138 instance=ExtResource("22_ei405")]
+offset_left = 12.0
+offset_top = 37.0
+offset_right = 52.0
+offset_bottom = 77.0

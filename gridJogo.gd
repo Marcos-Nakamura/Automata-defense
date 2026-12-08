@@ -24,14 +24,16 @@ const DIRECOES: Array[Vector2i] = [
 @export var idTilePortaSaida: Vector2i = Vector2i(2, 1)
 @export var cenaMenuTorre: PackedScene
 @export var cenaInimigo: PackedScene
+@export var painelLinguagens: PainelLinguagens
 @export_group("Linguagens")
 @export var semente:= 42                       # 0 = aleatória a cada partida
+@export var quantasLinguagens:= 4              # de 1 a 8, todas geradas antes
+@export var linguagensIniciais:= 1             # quantas já começam reveladas
 @export var nivelMin:= 1
-@export var nivelMax:= 5
+@export var nivelMax:= 3
 @export var palavrasPorGrupo:= 250
 @export_range(0.0, 1.0) var proporcaoCivis:= 0.3
-@export var alfabeto: Array[String] = ["a", "b", "c"]
-@export var rotuloLinguagens: Label
+@export_range(0.0, 1.0) var sobreposicao:= 0.4 # chance de uma linguagem repetir letras de outra
 
 var torresColocadas: Dictionary = {}
 var estadoGrid: Dictionary = {} #Armazena oe espaços livres/ocupados 
@@ -50,7 +52,7 @@ var proximaCelula: Dictionary = {}
 var torresPorCelula: Dictionary = {}
 var circuloAlcance: Line2D     
 var linguagens: Array[Linguagem] = []
-var banco: BancoPalavras = null
+var banco: BancoFase = null
 
 func iniciarGrid() ->void:
 	estadoGrid.clear()
@@ -140,15 +142,17 @@ func atualizarRota() -> void:
 
 func _iniciarLinguagens() -> void:
 	var s:= semente if semente != 0 else randi()
-	var gerador:= GeradorLinguagens.new(alfabeto, s)
-	linguagens = gerador.gerarPar(nivelMin, nivelMax)
-	if linguagens.size() < 2:
-		push_error("gridJogo: o gerador não achou um par de linguagens.")
+	var todas: Array[String] = []
+	for c in "abcdefghijklmnopqrstuvwxyz":
+		todas.append(c)
+
+	var gerador:= GeradorFase.new(todas, s, sobreposicao)
+	linguagens = gerador.gerar(quantasLinguagens, nivelMin, nivelMax)
+	if linguagens.is_empty():
+		push_error("gridJogo: o gerador não achou as linguagens da fase.")
 		return
-	banco = BancoPalavras.new(gerador, linguagens, palavrasPorGrupo, s)
-	Reconhecimento.configurar(banco)
-	if rotuloLinguagens != null:
-		rotuloLinguagens.text = "L1: %s\n\nL2: %s" % [linguagens[0].descricao(), linguagens[1].descricao()]
+	banco = BancoFase.new(linguagens, todas, palavrasPorGrupo, s)
+	Reconhecimento.configurar(banco, linguagens, todas, linguagensIniciais)
 	print("linguagens: semente ", s)
 
 func _ready() -> void:
@@ -298,10 +302,13 @@ func calcularMapaDistancias() -> void:
 				fila.append(vizinho)
 
 
+# só as linguagens reveladas geram inimigos; civis valem para qualquer fase
 func soltarInimigo() -> void:
 	if cenaInimigo == null or portasEntrada.is_empty() or banco == null:
 		return
-	var id:= banco.sortearEntidade(proporcaoCivis)
+	if Reconhecimento.reveladas == 0:
+		return
+	var id:= banco.sortearEntidade(proporcaoCivis, Reconhecimento.reveladas)
 	var e: Inimigo = cenaInimigo.instantiate()
 	e.idPalavra = id
 	e.palavra = banco.palavras[id]
@@ -393,9 +400,20 @@ func _aoFecharMenuTorre() -> void:
 	get_tree().paused = false
 
 
+# o mouse está sobre o pop-up de linguagens aberto?
+func _mouseSobrePainel() -> bool:
+	if painelLinguagens == null or not painelLinguagens.visible:
+		return false
+	return painelLinguagens.get_global_rect().has_point(get_viewport().get_mouse_position())
+
+
 func _input(event: InputEvent) -> void:	
 	# Durante o arrasto de um chip, o soltar do mouse pertence ao Arrasto.
 	if Arrasto.emAndamento():
+		return
+
+	# Clicar no pop-up não pode colocar, remover nem abrir nada no mapa por baixo dele.
+	if event is InputEventMouseButton and _mouseSobrePainel():
 		return
 
 	if event is InputEventMouseButton and event.pressed and event.double_click \
@@ -423,3 +441,5 @@ func _input(event: InputEvent) -> void:
 			GerenteSelecaoTorre.ativarModoRemocao()	
 		elif event.keycode == KEY_I:
 			soltarInimigo()
+		elif event.keycode == KEY_N:                 # TEMPORÁRIO: revela a próxima linguagem
+			Reconhecimento.revelar()

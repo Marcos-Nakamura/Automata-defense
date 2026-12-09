@@ -205,7 +205,6 @@ func avaliar(t: TabelaAFD, predicado: String) -> Linguagem:
 			if vivos.has(minimo.delta[e][s]):
 				l.transicoes += 1
 	l.nivel = nivelDe(l.estados)
-	l.aceitas = _classificar(minimo)
 	l.letras = alfabeto.duplicate()
 	l.universo = universo
 	return l
@@ -218,11 +217,27 @@ func nivelDe(estados: int) -> int:
 	return limitesNivel.size() + 1
 
 
+# Classifica o universo inteiro de uma vez, na mesma ordem em que ele foi montado:
+# cada palavra reaproveita o estado do prefixo, então anda só um símbolo por palavra.
+# -1 = estado morto (faltou transição; a palavra é rejeitada).
 func _classificar(t: TabelaAFD) -> PackedByteArray:
 	var r:= PackedByteArray()
 	r.resize(universo.size())
-	for i in universo.size():
-		r[i] = 1 if t.aceita(universo[i]) else 0
+	var estados:= PackedInt32Array([t.inicial])
+	var i:= 0
+	for tam in range(1, COMPRIMENTO_MAX + 1):
+		var proximos:= PackedInt32Array()
+		proximos.resize(estados.size() * alfabeto.size())
+		var k:= 0
+		for e in estados:
+			for s in alfabeto:
+				proximos[k] = t.delta[e].get(s, -1) if e >= 0 else -1
+				k += 1
+		estados = proximos
+		if tam >= COMPRIMENTO_MIN:
+			for e in estados:
+				r[i] = 1 if e >= 0 and t.finais[e] else 0
+				i += 1
 	return r
 
 
@@ -230,10 +245,8 @@ func _classificar(t: TabelaAFD) -> PackedByteArray:
 
 func gerar(nivelMin: int, nivelMax: int) -> Linguagem:
 	for tentativa in TENTATIVAS:
-		var l:= _sortear()
-		if l == null or l.nivel < nivelMin or l.nivel > nivelMax:
-			continue
-		if limiteDescricao > 0 and l.descricaoCurta().length() > limiteDescricao:
+		var l:= _sortear(nivelMin, nivelMax)
+		if l == null:
 			continue
 		var n:= l.quantasAceitas()
 		if n < MIN_PALAVRAS or universo.size() - n < MIN_PALAVRAS:
@@ -242,22 +255,35 @@ func gerar(nivelMin: int, nivelMax: int) -> Linguagem:
 	push_warning("GeradorLinguagens: nenhuma linguagem entre os níveis %d e %d." % [nivelMin, nivelMax])
 	return null
 
-func _sortear() -> Linguagem:
+
+func _sortear(nivelMin: int, nivelMax: int) -> Linguagem:
 	var tipo:= rng.randi_range(0, 8)
 	if tipo <= 3:
 		var base:= _baseAleatoria()
-		return avaliar(base[0], base[1])
+		return _filtrar(avaliar(base[0], base[1]), nivelMin, nivelMax)
 	if tipo == 4:
 		var negada:= _baseAleatoria()
-		return avaliar(negada[0].complemento(), "não " + negada[1])
+		return _filtrar(avaliar(negada[0].complemento(), "não " + negada[1]), nivelMin, nivelMax)
 
 	var a:= _baseAleatoria()
 	var b:= _baseAleatoria()
 	var modoE:= tipo <= 6
-	var l:= avaliar(a[0].produto(b[0], modoE), "%s %s %s" % [a[1], "e" if modoE else "ou", b[1]])
+	var l:= _filtrar(avaliar(a[0].produto(b[0], modoE), "%s %s %s" % [a[1], "e" if modoE else "ou", b[1]]), nivelMin, nivelMax)
+	if l == null:
+		return null
 	# combinação redundante: igual a uma das partes (ex.: "começam com a e começam com ab")
 	if l.aceitas == _classificar(a[0]) or l.aceitas == _classificar(b[0]):
 		return null
+	return l
+
+
+# descarta pelo nível e pelo tamanho do texto ANTES da parte cara (classificar o universo)
+func _filtrar(l: Linguagem, nivelMin: int, nivelMax: int) -> Linguagem:
+	if l.nivel < nivelMin or l.nivel > nivelMax:
+		return null
+	if limiteDescricao > 0 and l.descricaoCurta().length() > limiteDescricao:
+		return null
+	l.aceitas = _classificar(l.tabela)
 	return l
 
 

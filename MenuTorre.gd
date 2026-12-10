@@ -27,7 +27,8 @@ const SEM_SLOT:= -1
 @onready var linhas: VBoxContainer = $Conteudo/Lista/Linhas                   
 @onready var setaAnterior: TextureButton = $Conteudo/Lista/SetaAnterior      
 @onready var setaProxima: TextureButton = $Conteudo/Lista/SetaProxima         
-
+@onready var painelRegistro: ColorRect = $Registro
+@onready var textoRegistro: Label = $Registro/Texto
 
 var torre: Torre
 var _xChip:= 0.0
@@ -44,8 +45,10 @@ func _ready() -> void:
 	setaAnterior.pressed.connect(_virarLista.bind(-1))
 	setaProxima.pressed.connect(_virarLista.bind(1))
 	torre.chipsAlterados.connect(_montarSlots)
+	torre.registroMudou.connect(_montarRegistro)
 	_montarLayout()
 	_montarSlots()
+	_montarRegistro()
 
 func _montarLayout() -> void:
 	var tex:= torre.dados.ilustracao
@@ -97,6 +100,14 @@ func _montarSlots() -> void:
 		nome.clip_text = true
 		nome.add_theme_font_size_override("font_size", 8)
 		slots.add_child(nome)
+
+# civis que esta torre atingiu: palavra e o chip que a aceitou
+func _montarRegistro() -> void:
+	painelRegistro.visible = not torre.registro.is_empty()
+	var texto:= "Civis (stun %.1fs)" % torre.duracaoStun()
+	for r in torre.registro:
+		texto += "\n%s - %s" % [r.palavra, r.chips]
+	textoRegistro.text = texto
 
 func _onSlotClicado(i: int) -> void:
 	if i == _slotSelecionado:

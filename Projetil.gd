@@ -4,6 +4,7 @@ class_name Projetil
 @export var velocidade:= 160.0         # pixels por segundo
 
 var alvo: Inimigo
+var torre: Torre                       # quem atirou
 
 
 func _ready() -> void:
@@ -19,6 +20,8 @@ func _process(delta: float) -> void:
 	var passo:= velocidade * delta
 
 	if falta.length() <= passo:
+		if alvo.ehCivil and not alvo._chegou and is_instance_valid(torre):
+			torre.atingiuCivil(alvo.palavra)
 		alvo.destruir()
 		queue_free()
 	else:

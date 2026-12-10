@@ -2,8 +2,15 @@ extends Node2D
 class_name Torre
 
 signal chipsAlterados
+signal registroMudou
 
 const TOLERANCIA_MIRA:= 5.0                    # graus de erro aceitos para atirar
+const STUN_POR_ERRO:= 0.5                      # segundos a mais a cada civil atingido
+const NIVEL_MAXIMO:= 8                         # 8 x 0,5 = 4 s
+const TEMPO_PARA_ACALMAR:= 20.0                # segundos sem errar para descer um nível
+const REGISTRO_MAXIMO:= 5
+const COR_ATORDOADA:= Color(1, 0.4, 0.4)
+const COR_ATORDOADA_CLARA:= Color(1, 0.75, 0.75)
 
 var alvo: Inimigo
 var _disparou:= false                          # já atirou neste alvo
@@ -14,7 +21,12 @@ var pagos: Array[int] = []                     # bits pagos pelo chip de cada sl
 var _recarga:= 0.0
 var _vetor:= PackedByteArray()                 # OU das respostas dos chips desta torre
 var _vetorValido:= false
+var registro: Array[Dictionary] = []           # civis atingidos, o mais novo primeiro
+var nivelErro:= 0
+var _atordoada:= 0.0                           # segundos que ainda faltam
+var _semErro:= 0.0
 
+@onready var base: Sprite2D = $Base
 @onready var canhao: Sprite2D = $Canhao
 
 func configurar(d: dadosTorre, c: Vector2i) ->void:
@@ -22,8 +34,8 @@ func configurar(d: dadosTorre, c: Vector2i) ->void:
 	celula = c
 	add_to_group("torres")
 	_ajustarSlots()
-	chipsAlterados.connect(_invalidarVetor)
-	Reconhecimento.respostasMudaram.connect(_invalidarVetor)
+	chipsAlterados.connect(_aoMudarChips)
+	Reconhecimento.respostasMudaram.connect(_aoMudarChips)
 
 func _ajustarSlots() -> void:
 	while chips.size() < capacidade():
@@ -121,8 +133,68 @@ func aceita(palavra: String) -> bool:
 			return true
 	return false
 
-func _invalidarVetor() -> void:
+# um chip entrou, saiu ou foi editado
+func _aoMudarChips() -> void:
 	_vetorValido = false
+	_conferirConserto()
+
+
+func atordoada() -> bool:
+	return _atordoada > 0.0
+
+# quanto dura o atordoamento no nível atual
+func duracaoStun() -> float:
+	return nivelErro * STUN_POR_ERRO
+
+# o projétil desta torre acertou um civil
+func atingiuCivil(palavra: String) -> void:
+	var culpados: Array[String] = []
+	for c in chips:
+		if c != null and c.aceita(palavra):
+			culpados.append(c.nome)
+	if culpados.is_empty():                     # o chip foi consertado com o tiro no ar
+		return
+	nivelErro = mini(nivelErro + 1, NIVEL_MAXIMO)
+	_atordoada = duracaoStun()
+	_semErro = 0.0
+	registro.push_front({"palavra": palavra, "chips": ", ".join(culpados)})
+	if registro.size() > REGISTRO_MAXIMO:
+		registro.pop_back()
+	_pintarStun()
+	registroMudou.emit()
+
+# há chip na torre e nenhum aceita mais os civis registrados: perdoa tudo
+func _conferirConserto() -> void:
+	if registro.is_empty() or chips.count(null) == chips.size():
+		return
+	for r in registro:
+		if aceita(r.palavra):
+			return
+	registro.clear()
+	nivelErro = 0
+	_atordoada = 0.0
+	_pintarStun()
+	registroMudou.emit()
+
+func _passarTempo(delta: float) -> void:
+	if _atordoada > 0.0:
+		_atordoada -= delta
+		_pintarStun()
+	if nivelErro > 0:
+		_semErro += delta
+		if _semErro >= TEMPO_PARA_ACALMAR:
+			_semErro = 0.0
+			nivelErro -= 1
+			registroMudou.emit()
+
+# pisca em vermelho enquanto atordoada. Pinta os sprites, não a torre:
+# o arrasto de chips usa a cor da torre inteira
+func _pintarStun() -> void:
+	var cor:= Color.WHITE
+	if atordoada():
+		cor = COR_ATORDOADA if int(_atordoada * 8.0) % 2 == 0 else COR_ATORDOADA_CLARA
+	base.modulate = cor
+	canhao.modulate = cor
 
 
 func _montarVetor() -> void:
@@ -156,6 +228,10 @@ func pronta() -> bool:
 func _process(delta: float) -> void:
 	if _recarga > 0.0:
 		_recarga -= delta
+
+	_passarTempo(delta)
+	if atordoada():                             # não gira nem atira
+		return
 
 	if not alvoValido():
 		return
@@ -193,14 +269,7 @@ func _disparar() -> void:
 	_disparou = true
 	alvo.alvejado = true
 	var p: Projetil = dados.cenaProjetil.instantiate()
+	p.torre = self
 	p.alvo = alvo
 	get_parent().add_child(p)
-	p.global_position = global_position + Vector2.from_angle(canhao.rotation) * 8.0
-
-func atirar(alvo: Inimigo) -> void:
-	_recarga = 1.0 / maxf(dados.cadencia, 0.01)
-	alvo.alvejado = true
-	var p: Projetil = dados.cenaProjetil.instantiate()
-	p.alvo = alvo
-	get_parent().add_child(p)
-	p.global_position = global_position
+	p.global_position = global_position + Vector2.from_angle(canhao.rotation) * 8.0	

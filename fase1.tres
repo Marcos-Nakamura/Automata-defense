@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadosFase" format=3 uid="uid://cmy3sva4257a8"]
+
+[ext_resource type="Script" uid="uid://dgc3fhv5h1kso" path="res://DadosFase.gd" id="1_kk6ql"]
+
+[resource]
+script = ExtResource("1_kk6ql")
+entidadesBase = 20
+intervaloInicial = 0.9
+intervaloFinal = 0.1
+metadata/_custom_type_script = "uid://dgc3fhv5h1kso"

@@ -12,5 +12,6 @@ icone = ExtResource("1_k2emu")
 scene = ExtResource("2_8sypj")
 cost = 100
 ilustracao = ExtResource("2_4badt")
+cadencia = 0.5
 cenaProjetil = ExtResource("1_d7u6s")
 metadata/_custom_type_script = "uid://cihr0o71m0m7k"

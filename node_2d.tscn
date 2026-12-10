@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://d3ayb50qf2dbd" path="res://menu_torre.tscn" id="4_k73cj"]
 [ext_resource type="PackedScene" uid="uid://briea0vuoi25d" path="res://inimigo.tscn" id="5_7vxoj"]
 [ext_resource type="Resource" uid="uid://cjwsu20ergjcl" path="res://torre 1.tres" id="5_q6r6c"]
+[ext_resource type="Resource" uid="uid://cmy3sva4257a8" path="res://fase1.tres" id="6_2hxjc"]
 [ext_resource type="Texture2D" uid="uid://dhcw6lcbfdxej" path="res://Sprites/Botão Remover.png" id="6_d21ai"]
 [ext_resource type="Texture2D" uid="uid://bocx12msaha64" path="res://Sprites/Botão Atômato.png" id="7_4d7sh"]
 [ext_resource type="Script" uid="uid://dgl2tarw31jci" path="res://botaoRemocao.gd" id="7_rj586"]
@@ -26,7 +27,10 @@
 [ext_resource type="PackedScene" uid="uid://b3k0rdpuvvsff" path="res://controle_tempo.tscn" id="22_bjha6"]
 [ext_resource type="PackedScene" uid="uid://bpuxtuul1qe74" path="res://painel_linguagens.tscn" id="22_ei405"]
 [ext_resource type="PackedScene" uid="uid://35uf01rx5w2w" path="res://painel_recursos.tscn" id="23_gt76g"]
+[ext_resource type="Texture2D" uid="uid://dg1vassjqdtng" path="res://Sprites/Assets fase/Botão Start.png" id="24_2u7jv"]
+[ext_resource type="PackedScene" uid="uid://xanx6kqao7ah" path="res://painel_round.tscn" id="26_24dk6"]
 [ext_resource type="PackedScene" uid="uid://ccc0sfo7l1jk3" path="res://tela_derrota.tscn" id="27_1fr6y"]
+[ext_resource type="Script" uid="uid://bldp47hyn2iha" path="res://GerenteRounds.gd" id="29_ebxd8"]
 
 [node name="Cena Fase Teste" type="Node2D" unique_id=1035388960 node_paths=PackedStringArray("mapa", "painelLinguagens")]
 process_mode = 3
@@ -37,8 +41,7 @@ texturaRemocao = ExtResource("2_rj586")
 cenaMenuTorre = ExtResource("4_k73cj")
 cenaInimigo = ExtResource("5_7vxoj")
 painelLinguagens = NodePath("CamadaLinguagens/PainelLinguagens")
-quantasLinguagens = 8
-nivelMax = 1
+fase = ExtResource("6_2hxjc")
 metadata/_edit_horizontal_guides_ = [-53.0]
 
 [node name="Mapa de jogo" type="TileMapLayer" parent="." unique_id=1906429474]
@@ -140,17 +143,26 @@ texture_normal = ExtResource("20_2nhjh")
 script = ExtResource("21_bjha6")
 painel = NodePath("../../CamadaLinguagens/PainelLinguagens")
 
-[node name="ControleTempo" parent="Gui" unique_id=2015923090 instance=ExtResource("22_bjha6")]
+[node name="ControleTempo" parent="Gui" unique_id=2015923090 node_paths=PackedStringArray("gerente") instance=ExtResource("22_bjha6")]
 offset_left = 321.0
 offset_top = 90.0
 offset_right = 399.0
 offset_bottom = 108.0
+gerente = NodePath("../../GerenteRounds")
+texturaStart = ExtResource("24_2u7jv")
 
 [node name="PainelRecursos" parent="Gui" unique_id=1981219669 instance=ExtResource("23_gt76g")]
 offset_left = 307.0
 offset_top = 16.0
 offset_right = 397.0
 offset_bottom = 39.0
+
+[node name="PainelRound" parent="Gui" unique_id=736009755 node_paths=PackedStringArray("gerente") instance=ExtResource("26_24dk6")]
+offset_left = 294.0
+offset_top = 36.0
+offset_right = 366.0
+offset_bottom = 48.0
+gerente = NodePath("../../GerenteRounds")
 
 [node name="TorreTeste" type="TextureButton" parent="." unique_id=422387802]
 offset_left = 318.0
@@ -173,5 +185,11 @@ offset_top = 37.0
 offset_right = 52.0
 offset_bottom = 77.0
 
-[node name="TelaDerrota" parent="." unique_id=1419960902 instance=ExtResource("27_1fr6y")]
+[node name="TelaDerrota" parent="." unique_id=1419960902 node_paths=PackedStringArray("gerente") instance=ExtResource("27_1fr6y")]
 visible = false
+gerente = NodePath("../GerenteRounds")
+
+[node name="GerenteRounds" type="Node" parent="." unique_id=2030504309 node_paths=PackedStringArray("grid")]
+process_mode = 1
+script = ExtResource("29_ebxd8")
+grid = NodePath("..")

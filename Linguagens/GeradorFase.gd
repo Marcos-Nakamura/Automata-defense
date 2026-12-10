@@ -22,13 +22,13 @@ func _init(alf: Array[String], semente: int, sobrepor:= 0.4) -> void:
 	rng.seed = semente
 
 
-# devolve "quantas" linguagens; lista vazia se não conseguiu
-func gerar(quantas: int, nivelMin: int, nivelMax: int) -> Array[Linguagem]:
+# uma linguagem para cada faixa de nível (x = mínimo, y = máximo); lista vazia se não conseguiu
+func gerar(faixas: Array[Vector2i]) -> Array[Linguagem]:
 	var linguagens: Array[Linguagem] = []
-	for k in quantas:
-		var l:= _gerarUma(linguagens, nivelMin, nivelMax)
+	for k in faixas.size():
+		var l:= _gerarUma(linguagens, faixas[k].x, faixas[k].y)
 		if l == null:
-			push_warning("GeradorFase: não achei a linguagem %d de %d." % [k + 1, quantas])
+			push_warning("GeradorFase: não achei a linguagem %d de %d." % [k + 1, faixas.size()])
 			return []
 		linguagens.append(l)
 	return linguagens

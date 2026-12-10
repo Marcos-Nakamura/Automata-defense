@@ -24,14 +24,10 @@ const DIRECOES: Array[Vector2i] = [
 @export var cenaMenuTorre: PackedScene
 @export var cenaInimigo: PackedScene
 @export var painelLinguagens: PainelLinguagens
+@export var fase: DadosFase                    # rounds, ondas e linguagens desta fase
 @export_group("Linguagens")
 @export var semente:= 42                       # 0 = aleatória a cada partida
-@export var quantasLinguagens:= 4              # de 1 a 8, todas geradas antes
-@export var linguagensIniciais:= 1             # quantas já começam reveladas
-@export var nivelMin:= 1
-@export var nivelMax:= 3
 @export var palavrasPorGrupo:= 250
-@export_range(0.0, 1.0) var proporcaoCivis:= 0.3
 @export_range(0.0, 1.0) var sobreposicao:= 0.4 # chance de uma linguagem repetir letras de outra
 
 var torresColocadas: Dictionary = {}
@@ -146,12 +142,12 @@ func _iniciarLinguagens() -> void:
 		todas.append(c)
 
 	var gerador:= GeradorFase.new(todas, s, sobreposicao)
-	linguagens = gerador.gerar(quantasLinguagens, nivelMin, nivelMax)
+	linguagens = gerador.gerar(fase.niveis)
 	if linguagens.is_empty():
 		push_error("gridJogo: o gerador não achou as linguagens da fase.")
 		return
 	banco = BancoFase.new(linguagens, todas, palavrasPorGrupo, s)
-	Reconhecimento.configurar(banco, linguagens, todas, linguagensIniciais)
+	Reconhecimento.configurar(banco, linguagens, todas, fase.chegamEm(1))
 	print("linguagens: semente ", s)
 
 func _ready() -> void:
@@ -319,7 +315,7 @@ func soltarInimigo() -> void:
 		return
 	if Reconhecimento.reveladas == 0:
 		return
-	var id:= banco.sortearEntidade(proporcaoCivis, Reconhecimento.reveladas)
+	var id:= banco.sortearEntidade(fase.proporcaoCivis, Reconhecimento.reveladas)
 	var e: Inimigo = cenaInimigo.instantiate()
 	e.idPalavra = id
 	e.palavra = banco.palavras[id]
@@ -454,8 +450,4 @@ func _input(event: InputEvent) -> void:
 			if torreAtalho1:
 				GerenteSelecaoTorre.select(torreAtalho1)
 		elif event.keycode == KEY_R:
-			GerenteSelecaoTorre.ativarModoRemocao()	
-		elif event.keycode == KEY_I:
-			soltarInimigo()
-		elif event.keycode == KEY_N:                 # TEMPORÁRIO: revela a próxima linguagem
-			Reconhecimento.revelar()
+			GerenteSelecaoTorre.ativarModoRemocao()

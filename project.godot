@@ -31,6 +31,10 @@ window/size/viewport_height=290
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_height"
 
+[gui]
+
+timers/tooltip_delay_sec=0.1
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

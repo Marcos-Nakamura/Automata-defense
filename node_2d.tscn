@@ -42,6 +42,7 @@ cenaMenuTorre = ExtResource("4_k73cj")
 cenaInimigo = ExtResource("5_7vxoj")
 painelLinguagens = NodePath("CamadaLinguagens/PainelLinguagens")
 fase = ExtResource("6_2hxjc")
+semente = 0
 metadata/_edit_horizontal_guides_ = [-53.0]
 
 [node name="Mapa de jogo" type="TileMapLayer" parent="." unique_id=1906429474]

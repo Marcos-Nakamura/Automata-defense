@@ -2,6 +2,9 @@ extends Resource
 
 class_name AutomatoAFD
 
+const CUSTO_ESTADO:= 10
+const CUSTO_TRANSICAO:= 5
+
 @export var nome: String = ""
 @export var alfabeto: Array[String] = []
 @export var estados: Array[EstadoAFD] = []
@@ -11,6 +14,10 @@ class_name AutomatoAFD
 var _tabela: Dictionary = {}
 var _porId: Dictionary = {}
 var _compilado: bool = false
+
+# preço em bits para instalar este chip numa torre
+func custo() -> int:
+	return CUSTO_ESTADO * estados.size() + CUSTO_TRANSICAO * transicoes.size()
 
 func compilar() -> void:
 	_tabela.clear()

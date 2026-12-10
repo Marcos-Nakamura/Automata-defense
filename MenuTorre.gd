@@ -166,6 +166,7 @@ func _montarLista() -> void:
 	else:
 		var primeiro:= _paginaLista * LINHA_POR_PAGINA
 		for i in range(primeiro, mini(primeiro + LINHA_POR_PAGINA, chips.size())):
+			linhas.add_child(_criarLinha("%d  %s" % [chips[i].custo(), chips[i].nome], chips[i]))
 			linhas.add_child(_criarLinha(chips[i].nome, chips[i]))
 	
 	_definirSeta(setaAnterior, _paginaLista > 0)
@@ -178,7 +179,7 @@ func _criarLinha(texto: String, chip: AutomatoAFD) -> Label:
 	linha.clip_text = true
 	linha.add_theme_font_size_override("font_size", 8)
 	
-	var ativa:= chip != null and not torre.temChip(chip)
+	var ativa:= chip != null and torre.podeReceber(chip)     # sem bits: linha apagada
 	linha.modulate = Color.WHITE if ativa else Color(1, 1, 1, 0.35)
 	
 	if ativa:

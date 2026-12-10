@@ -10,6 +10,7 @@ var _disparou:= false                          # já atirou neste alvo
 var dados: dadosTorre
 var celula: Vector2i
 var chips: Array[AutomatoAFD] = []
+var pagos: Array[int] = []                     # bits pagos pelo chip de cada slot
 var _recarga:= 0.0
 var _vetor:= PackedByteArray()                 # OU das respostas dos chips desta torre
 var _vetorValido:= false
@@ -27,6 +28,7 @@ func configurar(d: dadosTorre, c: Vector2i) ->void:
 func _ajustarSlots() -> void:
 	while chips.size() < capacidade():
 		chips.append(null)
+		pagos.append(0)
 
 func capacidade () -> int:
 	if dados == null:
@@ -46,7 +48,8 @@ func estaCheia() -> bool:
 	return slotLivre() == -1
 
 func podeReceber(chip: AutomatoAFD) -> bool:
-	return chip != null and not temChip(chip) and not estaCheia()
+	return chip != null and not temChip(chip) and not estaCheia() \
+			and Economia.podePagar(chip.custo())
 
 
 func colocarNoSlot(chip: AutomatoAFD, slot:int) -> bool:
@@ -54,7 +57,11 @@ func colocarNoSlot(chip: AutomatoAFD, slot:int) -> bool:
 		return false
 	if chips[slot] != null or temChip(chip):
 		return false
+	var preco:= chip.custo()
+	if not Economia.pagar(preco):
+		return false
 	chips[slot] = chip
+	pagos[slot] = preco
 	chipsAlterados.emit()
 	return true
 
@@ -70,7 +77,9 @@ func tirarDoSlot(slot: int) -> AutomatoAFD:
 	if c == null:
 		return null
 	
+	Economia.receber(Economia.devolucao(pagos[slot]))
 	chips[slot] = null
+	pagos[slot] = 0
 	chipsAlterados.emit()
 	return c
 
@@ -80,6 +89,30 @@ func tirarChip(chip: AutomatoAFD) -> bool:
 		return false
 	tirarDoSlot(i)
 	return true
+
+# quanto esta torre pagou por este chip (0 se não o tem)
+func valorPagoPor(chip: AutomatoAFD) -> int:
+	var i:= chips.find(chip)
+	return pagos[i] if i != -1 else 0
+
+# o chip foi editado: cobra ou devolve a diferença para o novo preço
+func ajustarPagamento(chip: AutomatoAFD, novoCusto: int) -> void:
+	var i:= chips.find(chip)
+	if i == -1:
+		return
+	var diferenca:= novoCusto - pagos[i]
+	if diferenca > 0 and not Economia.pagar(diferenca):
+		return
+	if diferenca < 0:
+		Economia.receber(-diferenca)
+	pagos[i] = novoCusto
+
+# preço da torre mais o que foi pago pelos chips instalados
+func valorInvestido() -> int:
+	var total:= dados.cost
+	for v in pagos:
+		total += v
+	return total
 
 
 func aceita(palavra: String) -> bool:
@@ -171,18 +204,3 @@ func atirar(alvo: Inimigo) -> void:
 	p.alvo = alvo
 	get_parent().add_child(p)
 	p.global_position = global_position
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	

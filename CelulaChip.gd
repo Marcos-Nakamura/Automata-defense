@@ -19,7 +19,7 @@ func configurar(c: AutomatoAFD) -> void:
 	botao.tooltip_text = c.nome
 	botao.disabled = false
 	botao.modulate = Color.WHITE
-	
+	botao.tooltip_text = "%s: %d bits" % [c.nome, c.custo()]
 
 func vazia() -> void:
 	chip = null

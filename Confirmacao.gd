@@ -10,6 +10,7 @@ signal respondido(confirmou: bool)
 @onready var botaoCancelar: TextureButton = $Painel/BotaoCancelar
 
 var mensagem: String = ""
+var texturaConfirmar: Texture2D = null      # troca o botão "Apagar" por outro
 var _respondeu:= false
 
 const BLOCO:= 18
@@ -19,6 +20,8 @@ const FOLGA:= 4
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ajustarTamanho()
+	if texturaConfirmar != null:
+		botaoApagar.texture_normal = texturaConfirmar
 	
 	var tela:= get_viewport().get_visible_rect().size
 	
@@ -67,12 +70,3 @@ func _ajustarTamanho() -> void:
 	var yBotoes:= (linhas + 1) * BLOCO + (BLOCO - ALTURA_BOTAO) / 2
 	botaoApagar.position.y = yBotoes
 	botaoCancelar.position.y = yBotoes
-
-
-
-
-
-
-
-
-	

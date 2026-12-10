@@ -30,7 +30,7 @@ signal fechado
 @onready var aviso: Label = $Interface/Aviso
 @onready var fundoFora: Control = $FundoFora
 @onready var apagarBtn: TextureButton = $Interface/TaskBar/Delete
-
+@onready var textoCusto: Label = $Interface/Custo
 
 var chipOriginal: AutomatoAFD =  null
 var automato: AutomatoAFD
@@ -183,7 +183,6 @@ func _onSalvarPressionado() -> void:
 	campoNome.select_all()
 	
 	
-
 func _onNomeConfirmado(texto: String) -> void:
 	var nome = texto.strip_edges()
 	if nome == "":
@@ -195,16 +194,27 @@ func _onNomeConfirmado(texto: String) -> void:
 	
 	automato.nome = nome
 	
-	if chipOriginal != null:
-		chipOriginal.receberDe(automato)
-		InventarioChips.notificarEdicao()
-		print("chip atualizado: %s" % nome)
-	else:
+	if chipOriginal == null:
 		InventarioChips.adicionar(automato)
-		print("chip salvo: %s (%d no inventário)" % [nome, InventarioChips.chips.size()])
+		fechar()
+		return
 	
-	fechar()
+	# chip já existente: se ficou mais caro e está em torres, pergunta antes
+	var popup:= InventarioChips.pedirEdicao(chipOriginal, automato)
+	if popup == null:
+		fechar()
+		return
+	popup.respondido.connect(func(confirmou: bool):
+		if confirmou:
+			fechar())
 
+# o preço acompanha o desenho
+func _process(_delta: float) -> void:
+	var custo:= automato.custo()
+	if chipOriginal != null and chipOriginal.custo() != custo:
+		textoCusto.text = "Custo: %d bits (era %d)" % [custo, chipOriginal.custo()]
+	else:
+		textoCusto.text = "Custo: %d bits" % custo
 func _onCampoNomeInput(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		painelNome.visible = false

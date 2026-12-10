@@ -153,6 +153,7 @@ func _iniciarLinguagens() -> void:
 func _ready() -> void:
 	Tempo.limpar()                              # fase nova: sem pausa, velocidade 1×
 	Economia.iniciar()
+	InventarioChips.limpar()          
 	setPrevia()
 	setRota()
 	GerenteSelecaoTorre.torreSelect.connect(torreEstaSelecionada)
@@ -279,7 +280,7 @@ func tentaRemover(posMundo: Vector2) -> bool:
 
 	var torre: Node = torresColocadas[celula]
 	if torre is Torre:
-		Economia.receber(Economia.devolucao(torre.dados.cost))
+		Economia.receber(Economia.devolucao(torre.valorInvestido()))
 	torre.queue_free()
 	torresColocadas.erase(celula)
 	estadoGrid[celula] = "livre"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://shwux4jknrgt"
-path="res://.godot/imported/Botao Opções.png-5c0018c0f0297794bdf4fb813658963e.ctex"
+uid="uid://cswcudfwdxbgo"
+path="res://.godot/imported/Botao Jogar.png-466f3603b556e6898483e211f490b146.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets menu/Botao Opções.png"
-dest_files=["res://.godot/imported/Botao Opções.png-5c0018c0f0297794bdf4fb813658963e.ctex"]
+source_file="res://Sprites/Assets menu/Botao Jogar.png"
+dest_files=["res://.godot/imported/Botao Jogar.png-466f3603b556e6898483e211f490b146.ctex"]
 
 [params]
 

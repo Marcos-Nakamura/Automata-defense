@@ -52,28 +52,12 @@ func pedirRemocao(chip: AutomatoAFD) -> Confirmacao:
 	if n > 0:
 		texto += "\nEle será removido de %d torre%s." % [n, "" if n == 1 else "s"]
 	
-	var estavaPausada:= get_tree().paused
 	var popup: Confirmacao = CENA_CONFIRMACAO.instantiate()
 	popup.mensagem = texto
 	popup.respondido.connect(func(confirmou: bool):
-		get_tree().paused = estavaPausada
+		Tempo.retomar("confirmacao")
 		if confirmou:
 			remover(chip))
 	get_tree().root.add_child(popup)
-	get_tree().paused = true
+	Tempo.pausar("confirmacao")
 	return popup
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	

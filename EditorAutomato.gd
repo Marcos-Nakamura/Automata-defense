@@ -7,6 +7,7 @@ const MODO_LIGAR:= 2
 const MODO_REMOVER:= 3
 const SEM_LIGACAO:= Vector2i(-1, -1)
 const TAMANHO_NOME:=  12
+const CANTO_LIGACAO:= Vector2(398, 225)      # canto inferior direito do painel de ligação (dentro da área)
 
 signal fechado
 
@@ -23,7 +24,7 @@ signal fechado
 @onready var caixaFinal: TextureButton = $"Interface/PainelEstado/Caixa Final"
 @onready var botaoInicial: TextureButton = $"Interface/PainelEstado/BotaoInicial"
 @onready var painelAlfabeto: GridContainer = $Interface/PainelAlfabeto
-@onready var painelLigacao: HBoxContainer = $"Interface/PainelLigação"
+@onready var painelLigacao: GridContainer = $"Interface/PainelLigação"
 @onready var painelNome: Control = $Interface/PainelNome
 @onready var campoNome: LineEdit = $Interface/PainelNome/CampoNome
 @onready var aviso: Label = $Interface/Aviso
@@ -319,6 +320,8 @@ func _montarPainelLigacao() -> void:
 		b.simboloAlternado.connect(_onLigacaoAlternada)
 		_botoesLigacao[s] = b
 	_atualizarPainelLigacao()
+	painelLigacao.reset_size()                 # encolhe/cresce até caber exatamente as letras
+	painelLigacao.position = CANTO_LIGACAO - painelLigacao.size
 
 func _atualizarPainelLigacao() -> void:
 	var origem:= _ligacaoSelecionada.x
@@ -466,19 +469,3 @@ func _onApagarPressionado() -> void:
 	popup.respondido.connect(func(confirmou: bool):
 		if confirmou:
 			fechar())
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://35uf01rx5w2w"]
+
+[ext_resource type="Texture2D" uid="uid://dklrtc7fo6p3l" path="res://Sprites/Assets fase/Simb Dinheiro.png" id="1_1esuq"]
+[ext_resource type="Script" uid="uid://dghgq187lgpf" path="res://PainelRecursos.gd" id="1_mpxsw"]
+[ext_resource type="Texture2D" uid="uid://p45u5wx3vk7h" path="res://Sprites/Assets fase/Simb vida/bem.png" id="2_wiag4"]
+[ext_resource type="Texture2D" uid="uid://bxdjhe3cvqliy" path="res://Sprites/Assets fase/Simb vida/Meio Bem.png" id="3_ett5j"]
+[ext_resource type="Texture2D" uid="uid://dd235l8yty427" path="res://Sprites/Assets fase/Simb vida/Meio Mal.png" id="4_w55ci"]
+[ext_resource type="Texture2D" uid="uid://bciebq07gdcg6" path="res://Sprites/Assets fase/Simb vida/Mal.png" id="5_6ohqe"]
+[ext_resource type="Texture2D" uid="uid://e78k6jj6xhw1" path="res://Sprites/Assets fase/Simb vida/morto.png" id="6_dery4"]
+
+[node name="PainelRecursos" type="HBoxContainer" unique_id=1981219669]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/separation = 18
+script = ExtResource("1_mpxsw")
+rostosVida = Array[Texture2D]([ExtResource("2_wiag4"), ExtResource("3_ett5j"), ExtResource("4_w55ci"), ExtResource("5_6ohqe")])
+rostoMorto = ExtResource("6_dery4")
+
+[node name="Dinheiro" type="HBoxContainer" parent="." unique_id=1815424568]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Icone" type="TextureRect" parent="Dinheiro" unique_id=1369963248]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("1_1esuq")
+
+[node name="Valor" type="Label" parent="Dinheiro" unique_id=1952229806]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "0"
+vertical_alignment = 1
+
+[node name="Vidas" type="HBoxContainer" parent="." unique_id=1339275719]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Icone" type="TextureRect" parent="Vidas" unique_id=1521003068]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_wiag4")
+
+[node name="Valor" type="Label" parent="Vidas" unique_id=7688502]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "0"
+vertical_alignment = 1

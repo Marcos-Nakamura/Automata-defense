@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgl4kwm4wb7ht"
-path="res://.godot/imported/Logo.png-ef168738b43232d0e2b6a51f54f021eb.ctex"
+uid="uid://djdtsxeqy0cr3"
+path="res://.godot/imported/Botão 2x.png-fec0f3831aae9bfee828c2697a17e872.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets menu/Logo.png"
-dest_files=["res://.godot/imported/Logo.png-ef168738b43232d0e2b6a51f54f021eb.ctex"]
+source_file="res://Sprites/Assets fase/Botão 2x.png"
+dest_files=["res://.godot/imported/Botão 2x.png-fec0f3831aae9bfee828c2697a17e872.ctex"]
 
 [params]
 

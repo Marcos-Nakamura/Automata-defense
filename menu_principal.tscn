@@ -3,12 +3,12 @@
 [ext_resource type="TileSet" uid="uid://2f0udnwt2mcc" path="res://Resources/Mapa.tres" id="1_bj1uy"]
 [ext_resource type="Script" uid="uid://bwusnhw30vgac" path="res://MenuPrincipal.gd" id="1_yxm4i"]
 [ext_resource type="PackedScene" uid="uid://briea0vuoi25d" path="res://inimigo.tscn" id="2_611wp"]
-[ext_resource type="Texture2D" uid="uid://cgl4kwm4wb7ht" path="res://Assets menu/Logo.png" id="2_gmcsc"]
-[ext_resource type="Texture2D" uid="uid://cswcudfwdxbgo" path="res://Assets menu/Botao Jogar.png" id="3_a6518"]
+[ext_resource type="Texture2D" uid="uid://cgl4kwm4wb7ht" path="res://Sprites/Assets menu/Logo.png" id="2_gmcsc"]
+[ext_resource type="Texture2D" uid="uid://cswcudfwdxbgo" path="res://Sprites/Assets menu/Botao Jogar.png" id="3_a6518"]
 [ext_resource type="Resource" uid="uid://cjwsu20ergjcl" path="res://torre 1.tres" id="3_xpioy"]
-[ext_resource type="Texture2D" uid="uid://dtuelqxt1oo58" path="res://Assets menu/Botao Tutorial.png" id="4_yxm4i"]
-[ext_resource type="Texture2D" uid="uid://shwux4jknrgt" path="res://Assets menu/Botao Opções.png" id="5_b574n"]
-[ext_resource type="Texture2D" uid="uid://c23unpdnk4twy" path="res://Assets menu/Botao Sair.png" id="6_611wp"]
+[ext_resource type="Texture2D" uid="uid://dtuelqxt1oo58" path="res://Sprites/Assets menu/Botao Tutorial.png" id="4_yxm4i"]
+[ext_resource type="Texture2D" uid="uid://shwux4jknrgt" path="res://Sprites/Assets menu/Botao Opções.png" id="5_b574n"]
+[ext_resource type="Texture2D" uid="uid://c23unpdnk4twy" path="res://Sprites/Assets menu/Botao Sair.png" id="6_611wp"]
 
 [node name="Menu Principal" type="Node2D" unique_id=1294727947 node_paths=PackedStringArray("mapa")]
 script = ExtResource("1_yxm4i")

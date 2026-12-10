@@ -2,7 +2,6 @@ extends Node2D
 class_name gridJogo 
 
 
-
 const DIRECOES: Array[Vector2i] = [
 	Vector2i(1, 0),    # direita
 	Vector2i(-1, 0),   # esquerda
@@ -156,6 +155,8 @@ func _iniciarLinguagens() -> void:
 	print("linguagens: semente ", s)
 
 func _ready() -> void:
+	Tempo.limpar()                              # fase nova: sem pausa, velocidade 1×
+	Economia.iniciar()
 	setPrevia()
 	setRota()
 	GerenteSelecaoTorre.torreSelect.connect(torreEstaSelecionada)
@@ -168,6 +169,8 @@ func _ready() -> void:
 	
 	Arrasto.grid = self
 	_iniciarLinguagens()
+
+
 
 func _on_modo_remocao_alterado(ativo: bool) -> void:
 	if not ativo:
@@ -232,7 +235,9 @@ func atualizarPreview(pos_mouse: Vector2) -> void:
 	hoverCelula = celula
 	previaT.visible = true
 	previaT.global_position = celulaPglobal(celula)
-	previaT.modulate = espacoL if estaLivre(celula) and not celulaTemInimigo(celula) else espacoO
+	var pode:= estaLivre(celula) and not celulaTemInimigo(celula) \
+			and Economia.podePagar(GerenteSelecaoTorre.torreSelecionada.cost)
+	previaT.modulate = espacoL if pode else espacoO
 	
 
 #Colocação
@@ -249,6 +254,8 @@ func tentaColocar(posMundo: Vector2, dados_Torre: dadosTorre = null) -> bool:
 	var celula:= globalPcelula(posMundo)
 	if not estaLivre(celula) or celulaTemInimigo(celula):         
 		return false
+	if not Economia.podePagar(dado.cost):
+		return false
 
 	estadoGrid[celula] = "ocupada"
 	calcularMapaDistancias()                                       
@@ -257,6 +264,7 @@ func tentaColocar(posMundo: Vector2, dados_Torre: dadosTorre = null) -> bool:
 		calcularMapaDistancias()                                  
 		return false
 
+	Economia.pagar(dado.cost)
 	var torre:= dado.scene.instantiate()
 	add_child(torre)
 	torre.global_position = celulaPglobal(celula)
@@ -273,7 +281,10 @@ func tentaRemover(posMundo: Vector2) -> bool:
 	if not torresColocadas.has(celula):
 		return false
 
-	torresColocadas[celula].queue_free()
+	var torre: Node = torresColocadas[celula]
+	if torre is Torre:
+		Economia.receber(Economia.devolucao(torre.dados.cost))
+	torre.queue_free()
 	torresColocadas.erase(celula)
 	estadoGrid[celula] = "livre"
 	GerenteSelecaoTorre.clear()          # sai do modo remoção após remover
@@ -383,7 +394,8 @@ func torreEm(posMundo: Vector2) -> Torre:
 
 func _process(_delta: float) -> void:
 	atualizarPreview(get_global_mouse_position())
-	_mirar()
+	if not get_tree().paused:                     # pausado: as torres não escolhem alvo
+		_mirar()
 
 func abrirMenuTorre(torre: Torre) -> void:
 	if _menuTorre != null or cenaMenuTorre == null:
@@ -393,11 +405,11 @@ func abrirMenuTorre(torre: Torre) -> void:
 	_menuTorre.torre = torre
 	_menuTorre.fechado.connect(_aoFecharMenuTorre)
 	get_tree().root.add_child(_menuTorre)
-	get_tree().paused = true
+	Tempo.pausar("menuTorre")
 
 func _aoFecharMenuTorre() -> void:
 	_menuTorre = null
-	get_tree().paused = false
+	Tempo.retomar("menuTorre")
 
 
 # o mouse está sobre o pop-up de linguagens aberto?
@@ -408,6 +420,10 @@ func _mouseSobrePainel() -> bool:
 
 
 func _input(event: InputEvent) -> void:	
+	# Editor, menu da torre ou confirmação abertos: o mapa por trás não recebe nada.
+	if not Tempo.podeInteragir():
+		return
+
 	# Durante o arrasto de um chip, o soltar do mouse pertence ao Arrasto.
 	if Arrasto.emAndamento():
 		return

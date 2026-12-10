@@ -23,9 +23,13 @@
 [ext_resource type="Texture2D" uid="uid://qwen5bahb1pi" path="res://Sprites/Assets Chips/Remover.png" id="17_flf07"]
 [ext_resource type="Texture2D" uid="uid://bpb4uw8fuoyc" path="res://Sprites/Assets linguagens/Botão LInguagens.png" id="20_2nhjh"]
 [ext_resource type="Script" uid="uid://cwy7fxxw4siqj" path="res://BotaoLinguagens.gd" id="21_bjha6"]
+[ext_resource type="PackedScene" uid="uid://b3k0rdpuvvsff" path="res://controle_tempo.tscn" id="22_bjha6"]
 [ext_resource type="PackedScene" uid="uid://bpuxtuul1qe74" path="res://painel_linguagens.tscn" id="22_ei405"]
+[ext_resource type="PackedScene" uid="uid://35uf01rx5w2w" path="res://painel_recursos.tscn" id="23_gt76g"]
+[ext_resource type="PackedScene" uid="uid://ccc0sfo7l1jk3" path="res://tela_derrota.tscn" id="27_1fr6y"]
 
 [node name="Cena Fase Teste" type="Node2D" unique_id=1035388960 node_paths=PackedStringArray("mapa", "painelLinguagens")]
+process_mode = 3
 script = ExtResource("1_0e48y")
 mapa = NodePath("Mapa de jogo")
 torreAtalho1 = ExtResource("5_q6r6c")
@@ -129,18 +133,30 @@ texture_focused = ExtResource("11_nr8wp")
 
 [node name="BotaoLinguagens" type="TextureButton" parent="Gui" unique_id=2135310704 node_paths=PackedStringArray("painel")]
 offset_left = 337.0
-offset_top = 109.0
+offset_top = 127.0
 offset_right = 383.0
-offset_bottom = 149.0
+offset_bottom = 143.0
 texture_normal = ExtResource("20_2nhjh")
 script = ExtResource("21_bjha6")
 painel = NodePath("../../CamadaLinguagens/PainelLinguagens")
 
+[node name="ControleTempo" parent="Gui" unique_id=2015923090 instance=ExtResource("22_bjha6")]
+offset_left = 321.0
+offset_top = 90.0
+offset_right = 399.0
+offset_bottom = 108.0
+
+[node name="PainelRecursos" parent="Gui" unique_id=1981219669 instance=ExtResource("23_gt76g")]
+offset_left = 307.0
+offset_top = 16.0
+offset_right = 397.0
+offset_bottom = 39.0
+
 [node name="TorreTeste" type="TextureButton" parent="." unique_id=422387802]
 offset_left = 318.0
-offset_top = 28.0
+offset_top = 46.0
 offset_right = 336.0
-offset_bottom = 46.0
+offset_bottom = 64.0
 texture_normal = ExtResource("2_0e48y")
 texture_pressed = ExtResource("2_0e48y")
 texture_hover = ExtResource("2_0e48y")
@@ -156,3 +172,6 @@ offset_left = 12.0
 offset_top = 37.0
 offset_right = 52.0
 offset_bottom = 77.0
+
+[node name="TelaDerrota" parent="." unique_id=1419960902 instance=ExtResource("27_1fr6y")]
+visible = false

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b3k0rdpuvvsff"]
+
+[ext_resource type="Texture2D" uid="uid://b35cvlkfadfs7" path="res://Sprites/Assets fase/Botão Pause.png" id="1_iprfm"]
+[ext_resource type="Script" uid="uid://14pf1lvsq7el" path="res://ControleTempo.gd" id="1_m1m4m"]
+[ext_resource type="Texture2D" uid="uid://dexce7hce3kaq" path="res://Sprites/Assets fase/Botão 1x.png" id="2_m1m4m"]
+[ext_resource type="Texture2D" uid="uid://djdtsxeqy0cr3" path="res://Sprites/Assets fase/Botão 2x.png" id="3_ke4wq"]
+[ext_resource type="Texture2D" uid="uid://bqfv0evi1xp2t" path="res://Sprites/Assets fase/Botão 3x.png" id="4_afade"]
+
+[node name="ControleTempo" type="HBoxContainer" unique_id=2015923090]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 2
+script = ExtResource("1_m1m4m")
+
+[node name="Pause" type="TextureButton" parent="." unique_id=1004802717]
+layout_mode = 2
+texture_normal = ExtResource("1_iprfm")
+
+[node name="Velocidade1" type="TextureButton" parent="." unique_id=98882162]
+layout_mode = 2
+texture_normal = ExtResource("2_m1m4m")
+
+[node name="Velocidade2" type="TextureButton" parent="." unique_id=1943838921]
+layout_mode = 2
+texture_normal = ExtResource("3_ke4wq")
+
+[node name="Velocidade3" type="TextureButton" parent="." unique_id=116052631]
+layout_mode = 2
+texture_normal = ExtResource("4_afade")

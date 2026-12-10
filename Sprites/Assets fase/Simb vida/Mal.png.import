@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtuelqxt1oo58"
-path="res://.godot/imported/Botao Tutorial.png-954af5729ab44fbe51752d096bd82864.ctex"
+uid="uid://bciebq07gdcg6"
+path="res://.godot/imported/Mal.png-7e558df756fefbfc93301c07897f4614.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets menu/Botao Tutorial.png"
-dest_files=["res://.godot/imported/Botao Tutorial.png-954af5729ab44fbe51752d096bd82864.ctex"]
+source_file="res://Sprites/Assets fase/Simb vida/Mal.png"
+dest_files=["res://.godot/imported/Mal.png-7e558df756fefbfc93301c07897f4614.ctex"]
 
 [params]
 

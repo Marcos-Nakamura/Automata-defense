@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cpgmflhlo8t8c" path="res://Projetil.gd" id="1_e138m"]
 
 [node name="Projetil" type="Node2D" unique_id=2017070485]
+process_mode = 1
 script = ExtResource("1_e138m")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1586304728]

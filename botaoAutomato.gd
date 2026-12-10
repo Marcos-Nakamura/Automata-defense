@@ -20,9 +20,9 @@ func abrir(chip: AutomatoAFD = null) -> void:
 	_editor.chipOriginal = chip
 	_editor.fechado.connect(_aoFechar)
 	get_tree().root.add_child(_editor)
-	get_tree().paused = true
+	Tempo.pausar("editor")
 	
 func _aoFechar() -> void:
 	_editor = null
-	get_tree().paused = false
+	Tempo.retomar("editor")
 	editorFechado.emit()

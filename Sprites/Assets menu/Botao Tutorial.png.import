@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c23unpdnk4twy"
-path="res://.godot/imported/Botao Sair.png-62a9bbb3a24a3166163827c7edcebd73.ctex"
+uid="uid://dtuelqxt1oo58"
+path="res://.godot/imported/Botao Tutorial.png-99e54b32f0457b51a97337bbef6f4b6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets menu/Botao Sair.png"
-dest_files=["res://.godot/imported/Botao Sair.png-62a9bbb3a24a3166163827c7edcebd73.ctex"]
+source_file="res://Sprites/Assets menu/Botao Tutorial.png"
+dest_files=["res://.godot/imported/Botao Tutorial.png-99e54b32f0457b51a97337bbef6f4b6d.ctex"]
 
 [params]
 

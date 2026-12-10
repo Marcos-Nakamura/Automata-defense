@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ccc0sfo7l1jk3"]
+
+[ext_resource type="Script" uid="uid://br1hph17ik4f3" path="res://TelaDerrota.gd" id="1_pm3wf"]
+
+[node name="TelaDerrota" type="CanvasLayer" unique_id=1419960902]
+layer = 10
+script = ExtResource("1_pm3wf")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=1364790208]
+offset_right = 416.0
+offset_bottom = 290.0
+color = Color(0.10524041, 0.10524041, 0.1052404, 0.7058824)
+
+[node name="Texto" type="Label" parent="." unique_id=1899034127]
+offset_right = 416.0
+offset_bottom = 290.0
+theme_override_colors/font_color = Color(1.2904384, 0, 0.057297587, 1)
+theme_override_font_sizes/font_size = 48
+text = "DERROTA"
+horizontal_alignment = 1
+vertical_alignment = 1

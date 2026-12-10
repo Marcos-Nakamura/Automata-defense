@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cgi5qaomw403u" path="res://Sprites/Assets Chips/Chip de Linguagem.png" id="1_jvbal"]
 
 [node name="Arrasto" type="CanvasLayer" unique_id=1332382476]
+process_mode = 3
 layer = 50
 script = ExtResource("1_cqee8")
 

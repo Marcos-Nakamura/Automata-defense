@@ -34,6 +34,8 @@ var rng:= RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	Tempo.limpar()                              # voltando de uma fase: sem pausa, velocidade 1×
+	Economia.desligar()                         # demonstração: nada custa nem rende
 	rng.randomize()
 	Reconhecimento.configurar(null)             # sem banco de palavras: quem decide é o chip de cada torre
 	_montarRota()

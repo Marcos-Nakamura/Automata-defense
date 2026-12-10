@@ -66,12 +66,16 @@ func _process(delta: float) -> void:
 
 func _chegarNaSaida() -> void:
 	_chegou = true
-	print("%s chegou à saída" % ("civil" if ehCivil else "inimigo"))   # sistema de vidas entra aqui
+	if ehCivil:
+		Economia.receber(Economia.PREMIO_CIVIL)      # civil salvo
+	else:
+		Economia.perderVida()                         # inimigo escapou
 	queue_free()
 
 func destruir() -> void:
 	if _chegou:
 		return
 	_chegou = true
-	print("%s destruído" % ("civil" if ehCivil else "inimigo"))
+	if not ehCivil:
+		Economia.receber(Economia.PREMIO_INIMIGO)    # civil atingido não rende nada (passo 5)
 	queue_free()

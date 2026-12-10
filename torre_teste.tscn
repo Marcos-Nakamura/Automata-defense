@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cfar38av84mj1" path="res://Sprites/Torres/Torre 1/CanhaoTorre.png" id="3_c2n5f"]
 
 [node name="Torre" type="Node2D" unique_id=246806353]
+process_mode = 1
 script = ExtResource("1_p2krp")
 
 [node name="Base" type="Sprite2D" parent="." unique_id=639384870]
